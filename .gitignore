@@ -1,0 +1,6 @@
+CLAUDE.md
+cliente/
+.claude/
+.DS_Store
+.env
+.impeccable/

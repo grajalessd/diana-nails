@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diana Niño Nail Suite | Uñas en Los Alpes</title>
+<meta name="description" content="Diana Niño Nail Suite | Uñas en Los Alpes. Semipermanente, acrílicas, press on y spa de manos en un estudio privado, con instrumental esterilizado y garantía de 5 días.">
+<meta name="theme-color" content="#161413">
+<meta property="og:title" content="Diana Niño Nail Suite">
+<meta property="og:description" content="La belleza está en los detalles. Uñas hechas a mano, con tiempo para ti.">
+<meta property="og:image" content="imagenes/unas-ciruela.webp">
+<link rel="icon" href="imagenes/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="imagenes/apple-touch-icon.png">
+<link rel="preload" as="image" href="imagenes/unas-ciruela.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* ============================================================
+   DIANA NIÑO · NAIL SUITE — concepto "Laca viva"
+   Técnicas tomadas de la carpeta de inspiración:
+   · Unseen: simulación de fluido (advección, divergencia, presión
+     de Jacobi, resta de gradiente), empuje en línea por velocidad
+     y pincel automático cuando no hay interacción.
+   · Lusion: difuminado con ruido azul en el shader y contador de
+     dígitos rodantes en la carga.
+   · The Watch / Active Theory: escena fija manejada por el scroll.
+   Marca: negro tinta 60 · nude 30 · champaña 10, líneas de 1 px,
+   sin esquinas redondeadas (manual de marca).
+   ============================================================ */
+:root{
+  --ink:#161413;--ink2:#1d1a18;--nude:#E8D5C8;--champ:#B89A7A;--champd:#7A5F45;--arena:#C9B3A4;
+  --paper:#FAF7F4;--cream:#F1DCC6;--white:#fff;
+  --ld:rgba(241,220,198,.16);--ll:rgba(22,20,19,.13);
+  --pad:max(5vw,20px);--max:1240px;--nav:70px;
+  --e:cubic-bezier(.22,.61,.36,1);--eo:cubic-bezier(.16,1,.3,1);--eio:cubic-bezier(.76,0,.24,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--nav) + 8px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--ink);font:300 17px/1.65 Mulish,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,h4{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0;line-height:1.06;letter-spacing:-.008em}
+h2{font-size:clamp(38px,5.4vw,76px)}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto}
+.band{padding:clamp(90px,12vw,170px) var(--pad);position:relative;overflow-x:clip}
+.dark{background:var(--ink);color:var(--cream)}
+.nude{background:var(--nude);color:var(--ink)}
+.porc{background:var(--paper);color:var(--ink)}
+.kick{display:block;font:400 12px/1.4 Mulish,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--champd);margin-bottom:24px}
+.dark .kick{color:var(--champ)}
+.c2{color:var(--champd)}
+.dark .c2,.hero .c2,.ritual .c2{color:var(--champ)}
+.lead{font-size:clamp(17px,1.45vw,20px);max-width:31em}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--champ);color:var(--ink);padding:10px 16px;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+:focus-visible{outline:1px solid var(--champ);outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 30px;border:1px solid transparent;border-radius:0;font:600 12.5px/1 Mulish,sans-serif;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;cursor:pointer;background:none;position:relative;overflow:hidden;transition:color .55s var(--e),border-color .55s var(--e)}
+.btn>*{position:relative;z-index:1}
+.btn::before{content:"";position:absolute;inset:0;transform:translateY(101%);transition:transform .7s var(--eo);z-index:0}
+.btn:hover::before{transform:none}
+.btn.gold{background:var(--champ);color:var(--ink)}
+.btn.gold::before{background:var(--cream)}
+.btn.line{border-color:currentColor}
+.dark .btn.line::before,.hero .btn.line::before{background:var(--cream)}
+.dark .btn.line:hover,.hero .btn.line:hover{color:var(--ink);border-color:var(--cream)}
+.btn.ink{background:var(--ink);color:var(--cream)}
+.btn.ink::before{background:var(--champ)}
+.btn.ink:hover{color:var(--ink)}
+.ico{width:18px;height:18px;flex:none;fill:currentColor}
+
+/* ---------- revelados ---------- */
+.js [data-r]{opacity:0;transform:translateY(32px);transition:opacity 1.2s var(--eo),transform 1.2s var(--eo);transition-delay:var(--d,0s)}
+.js [data-r].in{opacity:1;transform:none}
+.js [data-line]{position:relative}
+.js [data-line]::before{content:"";position:absolute;left:0;top:0;height:1px;width:100%;background:currentColor;opacity:.3;transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--eo) var(--d,0s)}
+.js [data-line].in::before{transform:scaleX(1)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.w>span{display:inline-block;transform:translateY(110%) rotate(4deg);transform-origin:0 100%;transition:transform 1.3s var(--eo);transition-delay:calc(var(--i)*.055s + var(--d,0s))}
+.split.in .w>span{transform:none}
+
+/* ---------- pantalla de carga (contador rodante, Lusion) ---------- */
+.pre{position:fixed;inset:0;z-index:150;background:var(--ink);color:var(--cream);display:grid;place-items:center;clip-path:inset(0 0 0 0);transition:clip-path 1.1s var(--eio)}
+.pre.out{clip-path:inset(0 0 100% 0)}
+.pre .box{display:grid;justify-items:center;gap:26px}
+.pre .mk{width:min(96px,26vw);opacity:0;-webkit-mask:linear-gradient(120deg,#000 40%,transparent 60%) 100% 0/300% 100% no-repeat;mask:linear-gradient(120deg,#000 40%,transparent 60%) 100% 0/300% 100% no-repeat;transition:opacity .3s,-webkit-mask-position 1.1s var(--e),mask-position 1.1s var(--e)}
+.pre.go .mk{opacity:1;-webkit-mask-position:0 0;mask-position:0 0}
+.pre .num{font:400 15px/1 Mulish,sans-serif;letter-spacing:.3em;color:var(--champ);display:flex;align-items:center;gap:14px}
+.pre .bar{width:min(220px,56vw);height:1px;background:var(--ld);position:relative;overflow:hidden}
+.pre .bar i{position:absolute;inset:0;background:var(--champ);transform:scaleX(0);transform-origin:left}
+.odo{display:inline-flex;line-height:1;height:1em;overflow:hidden;vertical-align:bottom}
+.odo .col{display:inline-block;height:1em;overflow:hidden;transition:width .9s cubic-bezier(.16,1,.3,1)}
+.odo .strip{display:flex;flex-direction:column;width:100%;transition:transform .9s var(--eo);transition-delay:var(--dl,0s)}
+.odo .strip span{height:1em;line-height:1;display:flex;justify-content:center;white-space:nowrap}
+.odo .ch{display:inline-block}
+.odo .dim{opacity:.3}
+
+/* ---------- menú ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:60;height:calc(var(--nav) + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) var(--pad) 0;display:flex;align-items:center;gap:30px;background:rgba(22,20,19,.97);border-bottom:1px solid var(--ld);color:var(--cream);transition:transform .7s var(--eo)}
+.nav.hide{transform:translateY(-101%)}
+.nav .brand img{height:34px;width:auto}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{font:400 11.5px Mulish,sans-serif;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;opacity:.75;position:relative;padding:10px 0;transition:opacity .4s}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:1px;background:var(--champ);transform:scaleX(0);transform-origin:right;transition:transform .6s var(--eo)}
+.nav ul a:hover,.nav ul a.cur-sec{opacity:1}
+.nav ul a:hover::after,.nav ul a.cur-sec::after{transform:scaleX(1);transform-origin:left}
+.nav .ig{display:grid;place-items:center;width:42px;height:42px;opacity:.75;transition:opacity .3s}
+.nav .ig:hover{opacity:1}
+.nav .btn{min-height:44px;padding:0 20px;font-size:11.5px}
+.nav .push{margin-left:auto}
+
+/* ---------- PORTADA: laca viva ---------- */
+.hero{position:relative;min-height:100svh;background:var(--ink);color:var(--cream);overflow:hidden;display:grid;grid-template-rows:1fr auto;padding:calc(var(--nav) + clamp(28px,5vw,64px)) var(--pad) 0}
+.fluid{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(22,20,19,.86) 0%,rgba(22,20,19,.55) 34%,rgba(22,20,19,0) 62%),linear-gradient(180deg,rgba(22,20,19,.5),transparent 20%,transparent 70%,rgba(22,20,19,.9))}
+.hero .sub,.hero .tlab,.hero .paint-hint,.proof{text-shadow:0 1px 14px rgba(22,20,19,.95),0 0 2px rgba(22,20,19,.6)}
+.hero .top{position:relative;z-index:2;max-width:var(--max);width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(32px,5vw,80px);align-items:end;pointer-events:none}
+.hero .top a,.hero .top button{pointer-events:auto}
+.hero h1{font-size:clamp(50px,8.6vw,138px);line-height:.98;letter-spacing:-.018em}
+.hero h1 .l{display:block}
+.hero .sub{margin:clamp(24px,3vw,36px) 0 clamp(28px,3vw,40px);max-width:30em;font-size:clamp(17px,1.4vw,19.5px);color:rgba(241,220,198,.86)}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+.hero .fx{opacity:0;transform:translateY(22px);transition:opacity 1.3s var(--eo),transform 1.3s var(--eo);transition-delay:var(--d)}
+.loaded .hero .fx{opacity:1;transform:none}
+
+.tone{justify-self:end;width:min(100%,300px);display:grid;gap:18px}
+/* el marco toma la proporción real de cada foto: se muestra completa, sin zoom */
+.tcard{--h:clamp(300px,44svh,380px);position:relative;height:var(--h);width:min(100%,calc(var(--h)*var(--ar,.825)));justify-self:end;overflow:hidden;background:var(--ink2);transition:width 1.1s var(--eio)}
+.tcard::after{content:"";position:absolute;inset:8px;border:1px solid rgba(241,220,198,.3);pointer-events:none;z-index:3}
+.tcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:clip-path 1.2s var(--eio),transform 1.8s var(--eo)}
+.tcard img.back{clip-path:inset(100% 0 0 0);transform:scale(1.06)}
+.tcard img.show{clip-path:inset(0 0 0 0);transform:none}
+.tlab{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:rgba(241,220,198,.85)}
+.tlab output{font:400 19px Marcellus,serif;letter-spacing:.01em;text-transform:none;color:var(--cream)}
+.sw{display:flex;gap:12px;list-style:none;margin:0;padding:0}
+.sw button{width:40px;height:52px;border:0;padding:0;cursor:pointer;background:var(--c);border-radius:50% 50% 14% 14%/42% 42% 10% 10%;position:relative;transition:transform .6s var(--eo);box-shadow:inset 5px 7px 7px -4px rgba(255,255,255,.5),inset -3px -5px 7px rgba(0,0,0,.28)}
+.sw button::after{content:"";position:absolute;left:50%;bottom:-12px;width:14px;height:1px;background:var(--champ);transform:translateX(-50%) scaleX(0);transition:transform .6s var(--eo)}
+.sw button:hover{transform:translateY(-4px)}
+.sw button[aria-pressed="true"]{transform:translateY(-7px)}
+.sw button[aria-pressed="true"]::after{transform:translateX(-50%) scaleX(1)}
+.paint-hint{font-size:13px;color:rgba(241,220,198,.82);margin-top:16px}
+
+.proof{position:relative;z-index:2;max-width:var(--max);width:100%;margin:clamp(40px,6vw,80px) auto 0;background:linear-gradient(180deg,rgba(22,20,19,.55),rgba(22,20,19,.85));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ld)}
+.proof div{padding:22px 24px 30px 0}
+.proof div+div{padding-left:24px;border-left:1px solid var(--ld)}
+.proof b{display:block;font:400 clamp(20px,1.8vw,25px)/1.15 Marcellus,serif;color:var(--cream);margin-bottom:6px}
+.proof span{font-size:14px;line-height:1.55;color:rgba(241,220,198,.8);display:block;max-width:24em}
+
+/* ---------- PAUSA: una gota de laca que respira ----------
+   Escena fija (The Watch / Active Theory): la gota cambia de forma
+   y de color en cada momento de la visita y Diana, recortada,
+   queda delante. Dibujos de línea de 1 px que se trazan solos. */
+.ritual{position:relative;background:var(--ink);color:var(--cream);height:400svh}
+.ritual .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:1fr auto auto 1fr;column-gap:clamp(24px,4vw,72px);padding:calc(var(--nav) + 10px) var(--pad) 80px;max-width:calc(var(--max) + var(--pad)*2);margin:0 auto}
+.p-head{grid-area:2/1}
+.p-head h2{font-size:clamp(40px,min(5vw,9svh),84px)}
+.p-head .lead{margin-top:18px;color:rgba(241,220,198,.78);font-size:16px}
+.moms{grid-area:3/1;list-style:none;margin:clamp(16px,3svh,40px) 0 0;padding:0;border-top:1px solid var(--ld);display:grid}
+.moms li{border-bottom:1px solid var(--ld);padding:clamp(8px,1.4svh,14px) 0;transition:opacity .7s var(--e)}
+.moms li:not(.on){opacity:.55}
+.moms .when{display:block;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--champ);margin-bottom:5px}
+.moms h3{font-size:clamp(20px,min(2vw,3.6svh),28px)}
+.moms .bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .9s var(--eo)}
+.moms li.on .bd{grid-template-rows:1fr}
+.moms .bd p{overflow:hidden;font-size:15.5px;color:rgba(241,220,198,.8);max-width:26em}
+.moms .bd span{display:block;padding-top:8px}
+.p-vis{grid-area:1/2/5/3;position:relative;min-height:0;margin-bottom:-80px}
+.drop{position:absolute;left:52%;top:47%;width:min(108%,96svh);aspect-ratio:1;transform:translate(-50%,-50%);overflow:visible}
+.diana{position:absolute;left:50%;bottom:0;height:min(84%,780px);width:auto;max-width:none;transform:translate(-50%,var(--dy,0px));-webkit-mask:linear-gradient(180deg,#000 72%,transparent 99%),linear-gradient(270deg,transparent 0,#000 30%);-webkit-mask-composite:source-in;mask:linear-gradient(180deg,#000 72%,transparent 99%) intersect,linear-gradient(270deg,transparent 0,#000 30%)}
+.sketch{position:absolute;left:4%;top:16%;width:clamp(64px,7vw,104px);aspect-ratio:1;overflow:visible}
+.sketch g{opacity:0;transition:opacity .6s}
+.sketch g.on{opacity:1}
+.sketch path{fill:none;stroke:var(--cream);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s var(--eo)}
+.sketch g.on path{stroke-dashoffset:0}
+.r-prog{position:absolute;left:var(--pad);right:var(--pad);bottom:max(22px,3svh);display:flex;gap:clamp(10px,2vw,28px);align-items:center;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(241,220,198,.66);z-index:2}
+.r-prog span{transition:color .6s}
+.r-prog span.on{color:var(--cream)}
+.r-prog .rail{flex:1;height:1px;background:var(--ld);position:relative;min-width:40px}
+.r-prog .rail i{position:absolute;inset:0;background:var(--champ);transform-origin:left;transform:scaleX(0)}
+
+/* ---------- CARTA + RESERVA ---------- */
+.book .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,80px);align-items:start}
+.book .head{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:32px;align-items:end;margin-bottom:clamp(12px,2.5vw,32px)}
+.book .head p{color:#4a403a;max-width:26em;justify-self:end}
+.menu{background:var(--white);padding:clamp(30px,4.6vw,64px) clamp(20px,4vw,58px);position:relative}
+.menu::before{content:"";position:absolute;inset:10px;border:1px solid rgba(184,154,122,.38);pointer-events:none}
+.menu .mono{width:58px;margin:0 auto 16px}
+.menu h3{text-align:center;font-size:clamp(28px,3vw,40px)}
+.menu .hint{text-align:center;font-size:13px;letter-spacing:.05em;color:var(--champd);margin:10px 0 6px}
+.menu h4{font:400 12px Mulish,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--champd);margin:40px 0 6px;display:flex;align-items:center;gap:14px}
+.menu h4::after{content:"";flex:1;height:1px;background:rgba(184,154,122,.45)}
+.menu ul{list-style:none;margin:0;padding:0}
+.item{display:flex;align-items:baseline;gap:10px;padding:14px 12px;margin:0 -12px;width:calc(100% + 24px);border:0;background:none;text-align:left;cursor:pointer;position:relative;transition:background-color .5s var(--e)}
+.item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--champ);transform:scaleY(0);transition:transform .6s var(--eo)}
+.item:hover{background:rgba(232,213,200,.32)}
+.item.sel{background:rgba(232,213,200,.5)}
+.item.sel::before{transform:none}
+.item .n{font:400 clamp(18px,1.7vw,21px)/1.25 Marcellus,serif;transition:color .5s}
+.item.sel .n{color:var(--champd)}
+.item small{display:block;font:300 13px Mulish,sans-serif;color:var(--champd);margin-top:3px}
+.item .dots{flex:1;min-width:14px;border-bottom:1px dotted rgba(122,95,69,.55);transform:translateY(-5px)}
+.item .p{font:600 16px Mulish,sans-serif;white-space:nowrap}
+.item .p em{font-style:normal;font-weight:300;font-size:13px;color:var(--champd);margin-right:4px}
+.combos{background:var(--nude);padding:4px 18px;margin:0 -6px}
+.combos .item:hover,.combos .item.sel{background:rgba(250,247,244,.55)}
+.menu .note{margin-top:36px;padding-top:24px;border-top:1px solid rgba(184,154,122,.45);text-align:center;font-size:15px;color:#4a403a}
+
+.slip{background:var(--ink);color:var(--cream);padding:clamp(30px,3.5vw,46px) clamp(22px,3vw,42px) clamp(28px,3vw,38px);position:relative}
+.slip::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:radial-gradient(circle at 7px 0,var(--paper) 4px,transparent 4.5px) 0 0/14px 7px repeat-x}
+.slip h3{font-size:clamp(30px,3vw,40px)}
+.slip .sub{font-size:14.5px;color:rgba(241,220,198,.62);margin-top:6px}
+.fld{margin-top:24px}
+.fld>label,.fld>.lb{display:block;font:400 11px Mulish,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--champ);margin-bottom:10px}
+.sel-w{position:relative}
+.sel-w::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:1px solid var(--champ);border-bottom:1px solid var(--champ);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+select,input[type=text]{width:100%;min-height:52px;background:transparent;color:var(--cream);border:1px solid var(--ld);border-radius:0;padding:0 16px;font:400 16px Mulish,sans-serif;-webkit-appearance:none;appearance:none;transition:border-color .4s}
+select{padding-right:40px;cursor:pointer}
+select option,select optgroup{background:var(--ink);color:var(--cream)}
+select:hover,input[type=text]:hover,select:focus,input[type=text]:focus{border-color:var(--champ);outline:none}
+input::placeholder{color:rgba(241,220,198,.38)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border:1px solid var(--ld);background:transparent;cursor:pointer;font-size:14px;color:rgba(241,220,198,.86);transition:background-color .45s var(--e),color .45s,border-color .45s}
+.chip:hover{border-color:var(--champ)}
+.chip[aria-pressed="true"]{background:var(--champ);border-color:var(--champ);color:var(--ink);font-weight:600}
+.chip .x{opacity:.7;margin-left:4px;font-size:13px}
+.chips.days{flex-wrap:nowrap;gap:6px}
+.chips.days .chip{flex:1 1 0;min-width:0;padding:0 2px}
+.chips.slots .chip{flex:1 1 0}
+.total{margin-top:30px;padding-top:22px;border-top:1px dashed rgba(184,154,122,.45);display:flex;justify-content:space-between;align-items:end;gap:16px}
+.total .lb{font:400 11px Mulish,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--champ)}
+.total .dur{font-size:14px;color:rgba(241,220,198,.68);margin-top:6px}
+.amt{font:400 clamp(34px,3.4vw,46px)/1 Marcellus,serif;color:var(--cream);white-space:nowrap;display:flex;align-items:baseline;gap:8px}
+.amt em{font:300 15px Mulish,sans-serif;font-style:normal;color:var(--champ);opacity:0;transform:translateX(6px);transition:opacity .5s,transform .5s var(--eo)}
+.amt em.on{opacity:1;transform:none}
+.dep{margin-top:18px;font-size:14px;color:rgba(241,220,198,.72);padding-left:14px;border-left:1px solid var(--champ)}
+.dep.must{color:var(--cream)}
+.pv{margin-top:20px;padding:16px 18px;background:rgba(241,220,198,.04);border:1px solid var(--ld);font-size:14.5px;line-height:1.6;color:rgba(241,220,198,.78)}
+.pv b{display:block;font-weight:400;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--champ);margin-bottom:8px}
+.slip .btn{width:100%;margin-top:22px}
+
+/* ---------- TRABAJOS: carrete con inercia ---------- */
+.works{overflow:hidden}
+.works .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end;margin-bottom:clamp(40px,5vw,70px)}
+.works .head p{margin-top:18px;color:#4a403a;max-width:28em}
+.reel{position:relative;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
+.reel:focus-visible{outline:1px solid var(--champd);outline-offset:8px}
+.reel.drag{cursor:grabbing}
+.rtrack{display:flex;align-items:center;gap:clamp(18px,2.6vw,40px);padding:0 var(--pad);width:max-content;will-change:transform}
+/* gotas de laca: cada foto completa dentro de una forma orgánica que
+   tiembla con la velocidad del arrastre (Codrops, galerías "gooey") */
+.rit{flex:none;width:clamp(220px,21vw,320px);margin:0}
+.rit.wide{width:clamp(280px,29vw,440px)}
+.rit:nth-child(even){margin-top:clamp(50px,8vw,120px)}
+.rit button{display:block;width:100%;padding:0;border:0;background:var(--arena);cursor:inherit;aspect-ratio:var(--ar);position:relative;transition:transform .9s var(--eo)}
+.rit button::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 46% at 24% 4%,rgba(255,255,255,.34),rgba(255,255,255,0) 60%),radial-gradient(60% 30% at 86% 100%,rgba(255,255,255,.12),transparent 70%);mix-blend-mode:screen}
+.rit img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;transform:translateX(var(--px,0px)) scale(1.04)}
+.rit button:hover{transform:translateY(-6px)}
+.rit figcaption{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:13px;color:#4a403a}
+.rit figcaption i{width:14px;height:18px;flex:none;background:var(--c);border-radius:50% 50% 14% 14%/42% 42% 10% 10%;box-shadow:inset 2px 3px 3px -1px rgba(255,255,255,.5)}
+.rit figcaption span{font:400 19px Marcellus,serif;color:var(--ink)}
+.rit figcaption small{margin-left:auto;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--champd)}
+.rui{max-width:var(--max);margin:clamp(36px,4vw,56px) auto 0;padding:0 var(--pad);display:flex;align-items:center;gap:24px}
+.rui .bar{flex:1;height:1px;background:var(--ll);position:relative;overflow:hidden}
+.rui .bar i{position:absolute;left:0;top:0;height:1px;background:var(--ink);width:var(--w,20%);transform:translateX(var(--x,0))}
+.rui .arr{width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--ll);background:none;cursor:pointer;transition:border-color .3s,background-color .3s,color .3s}
+.rui .arr:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.arr svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.2}
+
+.lbx{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100vw;height:100dvh;background:rgba(22,20,19,.97);color:var(--cream);opacity:0;transition:opacity .5s var(--e),display .5s allow-discrete,overlay .5s allow-discrete}
+.lbx[open]{opacity:1;display:grid;place-items:center}
+@starting-style{.lbx[open]{opacity:0}}
+.lbx::backdrop{background:transparent}
+.lbx img{max-width:min(92vw,560px);max-height:80dvh;width:auto;object-fit:contain;transition:opacity .4s var(--e)}
+.lbx .ctl{position:absolute;display:grid;place-items:center;width:52px;height:52px;border:1px solid var(--ld);background:rgba(22,20,19,.6);cursor:pointer;transition:border-color .3s}
+.lbx .ctl:hover{border-color:var(--champ)}
+.lbx .x{top:calc(16px + env(safe-area-inset-top,0px));right:16px}
+.lbx .pv2{left:16px;top:50%;transform:translateY(-50%)}
+.lbx .nx{right:16px;top:50%;transform:translateY(-50%)}
+.lbx .cnt{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.3em}
+.ctl svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.2}
+
+/* ---------- HIGIENE: la bolsa se sella con el scroll ---------- */
+.hyg .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(48px,7vw,120px);align-items:center}
+.hyg .lead{margin-top:28px;color:rgba(241,220,198,.82)}
+.hyg figure{margin:46px 0 0;max-width:380px;aspect-ratio:4/5;overflow:hidden;position:relative}
+.hyg figure img{width:100%;height:120%;object-fit:cover;object-position:50% 25%;transform:translateY(var(--py,0px))}
+.pouch{position:relative;border:1px solid var(--champ);background:linear-gradient(180deg,rgba(241,220,198,.035),rgba(241,220,198,.01));padding:0 clamp(22px,3.6vw,50px) clamp(32px,4vw,50px)}
+.pouch .seal{height:58px;margin:0 calc(clamp(22px,3.6vw,50px)*-1) 30px;position:relative;border-bottom:1px dashed rgba(184,154,122,.7)}
+.pouch .seal::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(90deg,rgba(184,154,122,.32) 0 2px,transparent 2px 7px);transform:scaleX(var(--seal,0));transform-origin:left}
+.pouch .seal span{position:absolute;left:clamp(22px,3.6vw,50px);top:62%;transform:translateY(-50%);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(241,220,198,.6)}
+.indi{position:absolute;right:clamp(22px,3.6vw,50px);top:27px;display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(241,220,198,.55)}
+.indi i{width:56px;height:10px;background:repeating-linear-gradient(135deg,#C9B3A4 0 5px,#d9c6b9 5px 10px);filter:brightness(calc(1 - var(--ind,0)*.55)) sepia(calc(var(--ind,0)*.6))}
+.pouch h3{font-size:clamp(24px,2.4vw,31px)}
+.pouch .steps{list-style:none;margin:22px 0 0;padding:0}
+.pouch .steps li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--ld);opacity:.72;transition:opacity .6s var(--e)}
+.pouch .steps li.ok{opacity:1}
+.pouch .steps b{display:block;font:400 18px/1.3 Marcellus,serif;color:var(--cream)}
+.pouch .steps span{font-size:14.5px;color:rgba(241,220,198,.82)}
+.pouch .steps svg{width:22px;height:22px;margin-top:2px}
+.pouch .steps svg rect{fill:none;stroke:rgba(184,154,122,.6)}
+.pouch .steps svg path{fill:none;stroke:var(--champ);stroke-width:1.6;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .6s var(--eo)}
+.pouch .steps li.ok svg path{stroke-dashoffset:0}
+.stamp{position:absolute;right:clamp(16px,3vw,40px);bottom:-20px;padding:11px 18px;border:1px solid var(--champ);color:var(--champ);background:var(--ink);font:400 13px Mulish,sans-serif;letter-spacing:.3em;text-transform:uppercase;transform:rotate(-6deg) scale(1.25);opacity:0;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.stamp::before{content:"";position:absolute;inset:3px;border:1px solid rgba(184,154,122,.5)}
+.pouch.done .stamp{opacity:1;transform:rotate(-6deg) scale(1)}
+
+/* ---------- BONO: sobre lacrado ----------
+   Papelería de lujo: un sobre negro con sello de lacre DN.
+   Al tocar el sello se llena el anillo, se abre la solapa y el
+   bono sale con el valor y el nombre que eliges. */
+.gift .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(48px,7vw,120px);align-items:center}
+.stage{padding-top:34%;position:relative}
+.env{position:relative;aspect-ratio:1.55;perspective:1600px}
+.env .bk{position:absolute;inset:0;background:#d6bfae}
+.env .bk::before{content:"";position:absolute;inset:-20%;background:url(imagenes/monograma-champana.png) 0 0/54px auto repeat;opacity:.1;transform:rotate(-8deg)}
+.env .bk{overflow:hidden}
+.gcard{position:absolute;left:5%;right:5%;top:5%;height:84%;z-index:2;background:var(--ink);color:var(--cream);padding:clamp(16px,2.6vw,32px);display:flex;flex-direction:column;gap:8px;overflow:hidden;transform:translateY(0);transition:transform 1.3s var(--eo) .35s}
+.env.open .gcard{transform:translateY(-72%)}
+.gcard::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 28%,rgba(241,220,198,.18) 44%,rgba(241,220,198,.05) 52%,transparent 66%);background-size:260% 100%;background-position:var(--sx,90%) 0;transition:background-position 1.4s var(--eo);pointer-events:none}
+.gcard>*{position:relative;z-index:1}
+.gcard .edge{position:absolute;inset:8px;border:1px solid rgba(184,154,122,.42);pointer-events:none}
+.gcard .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.gcard .lg{width:min(150px,40%)}
+.gcard .kind{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:rgba(241,220,198,.68);white-space:nowrap}
+.gcard .val{font:400 clamp(36px,4.6vw,62px)/1 Marcellus,serif;color:var(--champ);margin-top:auto}
+.gcard .for{font:400 clamp(16px,1.7vw,21px) Marcellus,serif;color:var(--cream);min-height:1.3em;margin-bottom:22%;opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s var(--eo)}
+.gcard .for.on{opacity:1;transform:none}
+.env .pocket{position:absolute;inset:0;z-index:3;pointer-events:none}
+.env .pocket i{position:absolute;inset:0;background:linear-gradient(180deg,#ecdcd0,var(--nude));clip-path:polygon(0 0,50% 64%,100% 0,100% 100%,0 100%)}
+.env svg.ln{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.env svg.ln *{fill:none;stroke:rgba(122,95,69,.45);stroke-width:1;vector-effect:non-scaling-stroke}
+.env .flap{position:absolute;left:0;right:0;top:0;height:64%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d;transition:transform 1s var(--eio),z-index 0s linear .5s;pointer-events:none}
+.env .flap i{position:absolute;inset:0;background:linear-gradient(180deg,#efe2d8,#e2cdbf);clip-path:polygon(0 0,100% 0,50% 100%)}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.seal{position:absolute;left:50%;top:64%;z-index:5;width:84px;height:84px;margin:-42px 0 0 -42px;border:0;padding:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 36% 30%,#a88566,#7A5F45 55%,#5a4532 100%);box-shadow:0 2px 0 #4a3828,0 10px 22px rgba(22,20,19,.22);display:grid;place-items:center;transition:transform .5s var(--eo),opacity .5s;touch-action:manipulation}
+.seal::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid rgba(241,220,198,.35)}
+.seal img{width:44px;opacity:.85}
+.seal svg{position:absolute;inset:-9px;width:calc(100% + 18px);height:calc(100% + 18px);transform:rotate(-90deg)}
+.seal circle{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:var(--hold,1)}
+.seal:hover{transform:scale(1.05)}
+.env.open .seal{opacity:0;transform:scale(.4) rotate(-20deg);pointer-events:none}
+.env-hint{margin-top:22px;text-align:center;font-size:13px;letter-spacing:.02em;color:var(--champd);transition:opacity .6s}
+.env.open+.env-hint{opacity:0}
+.gift .lead{margin:26px 0 30px;color:#4a403a}
+.vals{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.vals button{min-height:54px;padding:0 22px;border:1px solid var(--ll);background:transparent;cursor:pointer;font:400 18px Marcellus,serif;transition:background-color .45s var(--e),color .45s,border-color .45s}
+.vals button:hover{border-color:var(--ink)}
+.vals button[aria-pressed="true"]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.gift .who{margin-bottom:26px;max-width:380px}
+.gift .who label{display:block;font:400 11px Mulish,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--champd);margin-bottom:10px}
+.gift .who input{color:var(--ink);border-color:var(--ll)}
+.gift .who input::placeholder{color:rgba(22,20,19,.58)}
+.gift .who input:focus,.gift .who input:hover{border-color:var(--ink)}
+
+/* ---------- VISÍTANOS: el reloj de la agenda ----------
+   Esfera de 24 horas (The Watch, 60fps): las horas abiertas
+   en champaña y la aguja en la hora real de Colombia. */
+.loc .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(48px,7vw,120px);align-items:center}
+.addr{font:400 clamp(44px,6.4vw,96px)/1 Marcellus,serif;margin:0 0 10px}
+.addr small{display:block;font-size:.4em;color:var(--champ);margin-top:14px}
+.loc .ctas{margin-top:34px}
+.reach{list-style:none;margin:34px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 34px;font-size:15px}
+.reach a{display:inline-block;padding:10px 0 4px;text-decoration:none;border-bottom:1px solid rgba(184,154,122,.5);transition:border-color .3s,color .3s}
+.reach a:hover{color:var(--champ);border-color:var(--champ)}
+.reach span{display:block;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--champ)}
+.dial{position:relative;width:min(100%,440px);justify-self:center}
+.dial svg{display:block;width:100%;height:auto;overflow:visible}
+.dial .tk{stroke:rgba(241,220,198,.2);stroke-width:1;transition:stroke .5s,opacity .9s var(--e);opacity:0}
+.dial .tk.op{stroke:var(--champ)}
+.dial.in .tk{opacity:1}
+.dial .lbl{fill:rgba(241,220,198,.7);font:400 11px Mulish,sans-serif;letter-spacing:.14em}
+.dial .hand{transform-origin:200px 200px;transform:rotate(0deg);transition:transform 2.6s var(--eo) .4s}
+.dial .hand line{stroke:var(--cream);stroke-width:1}
+.dial .hand circle{fill:var(--champ)}
+.dial .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.dial .mid b{font:400 clamp(30px,3.2vw,44px)/1.05 Marcellus,serif;font-weight:400;color:var(--cream)}
+.dial .mid span{display:block;margin-top:8px;font-size:13.5px;color:rgba(241,220,198,.75)}
+.week{display:flex;justify-content:center;gap:clamp(10px,1.6vw,20px);margin-top:22px;list-style:none;padding:0;font-size:12px;letter-spacing:.2em;color:rgba(241,220,198,.7)}
+.week li{padding-bottom:6px;border-bottom:1px solid transparent}
+.week li.off{text-decoration:line-through;text-decoration-color:var(--champ)}
+.week li.now{color:var(--cream);border-color:var(--champ)}
+.hrs{text-align:center;margin-top:10px;font-size:14px;color:rgba(241,220,198,.7)}
+.before{grid-column:1/-1;margin-top:clamp(60px,8vw,110px)}
+.before h3{font-size:clamp(26px,2.6vw,36px);margin-bottom:clamp(24px,3vw,36px)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,44px)}
+.cols>div{padding-top:22px}
+.cols h4{font:400 11px Mulish,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--champ);margin-bottom:10px}
+.cols p{font-size:15.5px;color:rgba(241,220,198,.82)}
+
+/* ---------- CIERRE ---------- */
+.foot{background:var(--ink);color:var(--cream);border-top:1px solid var(--ld);padding:clamp(90px,12vw,170px) var(--pad) calc(40px + env(safe-area-inset-bottom,0px))}
+.foot .big{max-width:var(--max);margin:0 auto;font:400 clamp(46px,8.4vw,132px)/1 Marcellus,serif;letter-spacing:-.018em}
+.foot .big span{opacity:var(--o,.14);transition:opacity .3s linear}
+.foot .row{max-width:var(--max);margin:clamp(60px,8vw,110px) auto 0;padding-top:32px;border-top:1px solid var(--ld);display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
+.foot .lg{width:180px}
+.foot .soc{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 30px;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+.foot .soc a{display:inline-block;padding:12px 0;text-decoration:none;opacity:.75;transition:opacity .3s,color .3s}
+.foot .soc a:hover{opacity:1;color:var(--champ)}
+.foot .by{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(241,220,198,.5)}
+
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:50;width:58px;height:58px;border-radius:50%;background:var(--champ);color:var(--ink);display:grid;place-items:center;transition:transform .6s var(--eo),opacity .5s,background-color .4s}
+.fab:hover{background:var(--cream)}
+.fab .ico{width:26px;height:26px}
+.fab.hide{opacity:0;transform:translateY(20px) scale(.8);pointer-events:none}
+
+/* ---------- responsive ---------- */
+@media (min-width:900px) and (min-height:780px){.slip{position:sticky;top:calc(var(--nav) + 24px)}}
+@media (max-width:1180px){.nav ul{gap:20px}.nav .ig{display:none}}
+@media (max-width:899px){
+  :root{--nav:62px}
+  .nav ul,.nav .ig{display:none}
+  .nav .brand img{height:28px}
+  .hero::after{background:linear-gradient(180deg,rgba(22,20,19,.55),rgba(22,20,19,.72) 45%,rgba(22,20,19,.5) 72%,rgba(22,20,19,.92))}
+  .hero .top{grid-template-columns:minmax(0,1fr);align-items:start}
+  .tone{justify-self:stretch;width:100%;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:20px;row-gap:12px;margin-top:8px}
+  .tone{grid-template-rows:1fr auto auto;row-gap:10px}
+  .tcard{--h:220px;grid-area:1/1/3/2;justify-self:start;width:calc(var(--h)*var(--ar,.825))}
+  .tlab{grid-area:1/2;align-self:end;flex-direction:column;gap:4px}
+  .tone>div:last-child{display:contents}
+  .paint-hint{grid-area:2/2;margin-top:0}
+  .sw{grid-area:3/1/4/3;gap:10px;flex-wrap:nowrap;margin-top:14px}
+  .sw button{width:34px;height:46px}
+  .gcard .kind{font-size:11px;letter-spacing:.16em;white-space:nowrap}
+  .proof{grid-template-columns:minmax(0,1fr)}
+  .proof div,.proof div+div{padding:18px 0;border-left:0;border-bottom:1px solid var(--ld)}
+  .proof div:last-child{border-bottom:0}
+  .ritual .pin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;padding-top:calc(var(--nav) + 14px);padding-bottom:58px}
+  .p-head{grid-area:1/1}
+  .p-head h2{font-size:clamp(36px,10vw,52px)}
+  .p-head .lead{display:none}
+  .p-vis{grid-area:2/1;margin-bottom:0}
+  .drop{width:min(100%,46svh);top:50%}
+  .diana{height:96%}
+  .sketch{left:0;top:6%;width:58px}
+  .moms{grid-area:3/1;margin-top:12px;border-top:0}
+  .moms li{grid-area:1/1;border-bottom:0;border-top:1px solid var(--ld);opacity:0;visibility:hidden;transition:opacity .7s var(--e),visibility 0s .7s}
+  .moms li.on{opacity:1;visibility:visible;transition:opacity .7s var(--e)}
+  .moms .bd{grid-template-rows:1fr}
+  .r-prog span{display:none}
+  .book .wrap,.hyg .wrap,.gift .wrap,.loc .wrap{grid-template-columns:minmax(0,1fr)}
+  .gift .stage{order:2}
+  .dial{width:min(100%,340px)}
+  .book .head,.works .head{grid-template-columns:minmax(0,1fr)}
+  .book .head p{justify-self:start}
+  .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rit{width:58vw}
+  .rit.wide{width:74vw}
+  .hyg figure{max-width:none}
+  .foot .row{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .ctas .btn{flex:1 1 100%}
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .menu{padding-left:18px;padding-right:18px}
+  .menu::before{inset:6px}
+  .item .p{font-size:15px}
+  .rui .arr{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .ritual{height:auto}
+  .ritual .pin{position:relative;height:auto;min-height:100svh;padding-bottom:110px}
+  .moms li{opacity:1!important;visibility:visible!important;grid-area:auto!important}
+  .moms .bd{grid-template-rows:1fr}
+  .p-vis{min-height:70svh}
+  .r-prog{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<div class="pre" id="pre" aria-hidden="true">
+  <div class="box">
+    <img class="mk" src="imagenes/monograma-crema.png" alt="">
+    <div class="bar"><i></i></div>
+    <div class="num"><span class="odo" id="preNum"></span><span>%</span></div>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#inicio" aria-label="Diana Niño Nail Suite, inicio"><img src="imagenes/logo-horizontal.png" alt="Diana Niño Nail Suite" width="881" height="225"></a>
+  <nav aria-label="Secciones" class="push">
+    <ul>
+      <li><a href="#ritual">La cita</a></li>
+      <li><a href="#carta">Precios</a></li>
+      <li><a href="#trabajos">Trabajos</a></li>
+      <li><a href="#higiene">Higiene</a></li>
+      <li><a href="#bonos">Bonos</a></li>
+      <li><a href="#ubicacion">Visítanos</a></li>
+    </ul>
+  </nav>
+  <a class="ig" href="https://www.instagram.com/diananino.nails/" target="_blank" rel="noopener" aria-label="Instagram de Diana Niño Nail Suite"><svg class="ico" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.3"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/></svg></a>
+  <a class="btn gold wa-gen" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg><span>Reservar</span></a>
+</header>
+
+<main id="contenido">
+
+<!-- PORTADA: laca viva -->
+<section class="hero" id="inicio" aria-labelledby="h1">
+  <canvas class="fluid" id="fluid" aria-hidden="true"></canvas>
+  <div class="top">
+    <div>
+      <h1 id="h1" class="split"><span class="l">La belleza está</span><span class="l c2">en los detalles.</span></h1>
+      <p class="sub fx" style="--d:.55s">Uñas hechas a mano en un estudio privado de Los Alpes. Semipermanente, acrílicas, press on y spa de manos, con Diana dedicada a ti de principio a fin.</p>
+      <div class="ctas fx" style="--d:.7s">
+        <a class="btn gold mag" href="#reserva"><span>Reservar mi cita</span></a>
+        <a class="btn line mag" href="#carta"><span>Servicios y precios</span></a>
+      </div>
+    </div>
+    <div class="tone fx" style="--d:.85s">
+      <div class="tcard">
+        <img id="tA" class="show" src="imagenes/unas-ciruela.webp" alt="Uñas cortas en tono ciruela con brillo espejo" width="1274" height="1545" fetchpriority="high">
+        <img id="tB" class="back" src="imagenes/unas-ciruela.webp" alt="" width="1274" height="1545">
+      </div>
+      <div class="tlab"><span>Su paleta</span><output id="tName">Ciruela</output></div>
+      <div>
+        <ul class="sw" id="sw" aria-label="Tonos de trabajos reales"></ul>
+        <p class="paint-hint">Elige un tono y pinta la pantalla.</p>
+      </div>
+    </div>
+  </div>
+  <div class="proof fx" style="--d:1s">
+    <div><b>Garantía de 5 días</b><span>Si el esmalte se levanta o se desprende, lo revisamos contigo sin costo.</span></div>
+    <div><b>Esterilizado en autoclave</b><span>Tu instrumental llega sellado y se abre frente a ti.</span></div>
+    <div><b>Fórmulas sin TPO</b><span>Esmaltes y acrílicos Organic, más amables con tu uña natural.</span></div>
+  </div>
+</section>
+
+<!-- PAUSA: gota de laca + Diana -->
+<section class="ritual" id="ritual" aria-labelledby="h-rit">
+  <div class="pin">
+    <div class="p-head">
+      <h2 id="h-rit" class="split">Tu cita, <span class="c2">tu pausa.</span></h2>
+      <p class="lead">Un estudio climatizado y Diana dedicada solo a ti.</p>
+    </div>
+    <div class="p-vis" aria-hidden="true">
+      <svg class="drop" id="drop" viewBox="0 0 100 100">
+        <defs>
+          <radialGradient id="dg" cx="36%" cy="30%" r="78%"><stop offset="0" id="dg0"/><stop offset=".55" id="dg1"/><stop offset="1" id="dg2"/></radialGradient>
+        </defs>
+        <path id="dropP" fill="url(#dg)"/>
+      </svg>
+      <svg class="sketch" id="sketch" viewBox="0 0 60 60">
+        <g><path pathLength="1" d="M20 6h20c0 14-4 22-10 23c-6-1-10-9-10-23zM21 14h18M30 29v21M21 52h18"/></g>
+        <g><path pathLength="1" d="M10 50C10 26 26 10 52 8C50 34 34 50 10 50zM10 50L40 20M22 38l-1-9M30 30l-1-10M22 38l9 1M30 30l10 1"/></g>
+        <g><path pathLength="1" d="M25 4h10v15H25zM21 19h18c4 0 7 3 7 7v22c0 4-3 8-7 8H21c-4 0-7-4-7-8V26c0-4 3-7 7-7zM19 30v12"/></g>
+        <g><path pathLength="1" d="M25 12h10v7H25zM30 12V6M26 6h8M15 19h30v35H15zM21 26v20M49 10l7-4M49 15h8M49 20l7 4"/></g>
+      </svg>
+      <img class="diana" id="diana" src="imagenes/diana-pausa.webp" alt="" loading="lazy" width="1032" height="1323">
+    </div>
+    <ol class="moms" id="moms">
+      <li class="on"><span class="when">Al llegar</span><h3>Una bebida de cortesía</h3><div class="bd"><p><span>Te recibimos con algo de tomar mientras eliges tu tono.</span></p></div></li>
+      <li><span class="when">Antes del color</span><h3>Exfoliación y masaje</h3><div class="bd"><p><span>Con productos naturales e hipoalergénicos, incluidos en cada servicio.</span></p></div></li>
+      <li><span class="when">El esmaltado</span><h3>Fórmulas sin TPO</h3><div class="bd"><p><span>Esmaltes y acrílicos Organic, más nobles con tu uña natural.</span></p></div></li>
+      <li><span class="when">Al despedirte</span><h3>Aromas que permanecen</h3><div class="bd"><p><span>Tree Hut, Bath &amp; Body Works y el perfume para manos de Sol de Janeiro.</span></p></div></li>
+    </ol>
+    <div class="r-prog" aria-hidden="true">
+      <span>Al llegar</span><span>Antes del color</span><span>El esmaltado</span><span>Al despedirte</span>
+      <div class="rail"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- CARTA + RESERVA -->
+<section class="band porc book" id="carta" aria-labelledby="h-carta">
+  <div class="wrap">
+    <div class="head">
+      <div><h2 id="h-carta" class="split">Servicios <span class="c2">y precios</span></h2></div>
+      <p data-r style="--d:.1s">Toca un servicio y lo sumamos a tu reserva. El mensaje queda listo para Diana.</p>
+    </div>
+
+    <div class="menu" data-r>
+      <img class="mono" src="imagenes/monograma-oscuro.png" alt="" loading="lazy" width="386" height="356">
+      <h3>Nail Suite</h3>
+      <p class="hint">Toca un servicio para agregarlo a tu reserva</p>
+      <h4>Uñas</h4><ul data-group="unas"></ul>
+      <h4>Combinaciones</h4><div class="combos"><ul data-group="combos"></ul></div>
+      <h4>Spa y retiros</h4><ul data-group="spa"></ul>
+      <p class="note">El diseño se cotiza según su complejidad. Envíanos la foto de tu idea y te confirmamos el valor.</p>
+    </div>
+
+    <form class="slip" id="reserva" data-r style="--d:.12s" onsubmit="return false" aria-labelledby="h-res">
+      <h3 id="h-res">Tu reserva</h3>
+      <p class="sub">Elige con calma. Diana te confirma el espacio por WhatsApp.</p>
+      <div class="fld"><label for="svc">Servicio</label><div class="sel-w"><select id="svc"></select></div></div>
+      <div class="fld"><span class="lb" id="lb-ext">Complementos</span><div class="chips" id="extras" role="group" aria-labelledby="lb-ext"></div></div>
+      <div class="fld"><span class="lb" id="lb-day">Día</span><div class="chips days" id="days" role="group" aria-labelledby="lb-day"></div></div>
+      <div class="fld"><span class="lb" id="lb-slot">Franja horaria</span><div class="chips slots" id="slots" role="group" aria-labelledby="lb-slot"></div></div>
+      <div class="fld"><label for="nm">Tu nombre</label><input type="text" id="nm" autocomplete="given-name" placeholder="¿Cómo te llamas?"></div>
+      <div class="total">
+        <div><span class="lb">Valor estimado</span><p class="dur" id="dur"></p></div>
+        <p class="amt"><em id="from">desde</em><span class="odo" id="amt"></span></p>
+      </div>
+      <p class="sr" aria-live="polite" id="amtLive"></p>
+      <p class="dep" id="dep"></p>
+      <p class="pv"><b>Mensaje para Diana</b><span id="pv"></span></p>
+      <a class="btn gold" id="send" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg><span>Enviar por WhatsApp</span></a>
+    </form>
+  </div>
+</section>
+
+<!-- TRABAJOS: carrete -->
+<section class="band nude works" id="trabajos" aria-labelledby="h-trab">
+  <div class="wrap head">
+    <div><h2 id="h-trab" class="split">Cada trazo, <span class="c2">con intención.</span></h2>
+    <p data-r style="--d:.1s">Arrastra para recorrerlos y toca uno para verlo en grande.</p></div>
+    <a class="btn ink" data-r href="https://www.instagram.com/diananino.nails/" target="_blank" rel="noopener"><span>Ver más en Instagram</span></a>
+  </div>
+  <div class="reel" id="reel" tabindex="0" aria-label="Carrete de trabajos. Usa las flechas del teclado para recorrerlo.">
+    <div class="rtrack" id="rtrack"></div>
+  </div>
+  <div class="rui">
+    <button class="arr" type="button" id="rPrev" aria-label="Trabajos anteriores"><svg viewBox="0 0 18 18"><path d="M11 3L5 9l6 6"/></svg></button>
+    <div class="bar" aria-hidden="true"><i id="rBar"></i></div>
+    <button class="arr" type="button" id="rNext" aria-label="Más trabajos"><svg viewBox="0 0 18 18"><path d="M7 3l6 6-6 6"/></svg></button>
+  </div>
+</section>
+
+<!-- HIGIENE -->
+<section class="band dark hyg" id="higiene" aria-labelledby="h-hig">
+  <div class="wrap">
+    <div>
+      
+      <h2 id="h-hig" class="split">Tu instrumental, <span class="c2">sellado para ti.</span></h2>
+      <p class="lead" data-r style="--d:.1s">Cada pinza, lima metálica y empujador cumple este protocolo antes de cada cita.</p>
+      <figure data-r style="--d:.15s"><img id="hygImg" src="imagenes/diana.webp" alt="Diana en su mesa de trabajo, con guantes y sus pinceles" loading="lazy" width="1000" height="1471"></figure>
+    </div>
+    <div class="pouch" id="pouch">
+      <div class="seal"><span>Sellado para ti</span></div>
+      <div class="indi" aria-hidden="true">Indicador <i></i></div>
+      <h3>Protocolo de esterilización</h3>
+      <ul class="steps">
+        <li><svg viewBox="0 0 22 22" aria-hidden="true"><rect x=".5" y=".5" width="21" height="21"/><path d="M5.5 11.5l3.6 3.6 7.4-8"/></svg><div><b>Retiro de residuos</b><span>Cada herramienta queda limpia a fondo.</span></div></li>
+        <li><svg viewBox="0 0 22 22" aria-hidden="true"><rect x=".5" y=".5" width="21" height="21"/><path d="M5.5 11.5l3.6 3.6 7.4-8"/></svg><div><b>Lavado enzimático</b><span>Detergente, limpiador enzimático y cepillo.</span></div></li>
+        <li><svg viewBox="0 0 22 22" aria-hidden="true"><rect x=".5" y=".5" width="21" height="21"/><path d="M5.5 11.5l3.6 3.6 7.4-8"/></svg><div><b>Enjuague y secado</b><span>Sin rastro de humedad antes de empacar.</span></div></li>
+        <li><svg viewBox="0 0 22 22" aria-hidden="true"><rect x=".5" y=".5" width="21" height="21"/><path d="M5.5 11.5l3.6 3.6 7.4-8"/></svg><div><b>Autoclave</b><span>Empacado y esterilizado en autoclave.</span></div></li>
+        <li><svg viewBox="0 0 22 22" aria-hidden="true"><rect x=".5" y=".5" width="21" height="21"/><path d="M5.5 11.5l3.6 3.6 7.4-8"/></svg><div><b>Sellado hasta tu cita</b><span>Guardado en su bolsa hasta que llegas.</span></div></li>
+      </ul>
+      <span class="stamp">Esterilizado</span>
+    </div>
+  </div>
+</section>
+
+<!-- BONO: sobre lacrado -->
+<section class="band porc gift" id="bonos" aria-labelledby="h-bono">
+  <div class="wrap">
+    <div class="stage" data-r>
+      <div class="env" id="env">
+        <div class="bk"></div>
+        <div class="gcard" id="gcard">
+          <span class="edge" aria-hidden="true"></span>
+          <div class="top"><img class="lg" src="imagenes/logo-horizontal.png" alt="Diana Niño Nail Suite" loading="lazy" width="881" height="225"><span class="kind">Bono de regalo</span></div>
+          <p class="val"><span class="odo" id="gval"></span></p>
+          <p class="for" id="gfor"></p>
+        </div>
+        <div class="pocket" aria-hidden="true"><i></i><svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,0 50,64 100,0"/><path d="M0 0V100H100V0"/></svg></div>
+        <div class="flap" aria-hidden="true"><i></i><svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,0 50,100 100,0"/></svg></div>
+        <button class="seal" id="seal" type="button" aria-label="Abrir el sobre del bono"><svg viewBox="0 0 102 102" aria-hidden="true"><circle cx="51" cy="51" r="50" pathLength="1"/></svg><img src="imagenes/monograma-crema.png" alt="" width="386" height="356"></button>
+      </div>
+      <p class="env-hint">Toca el sello para abrirlo</p>
+    </div>
+    <div>
+      <h2 id="h-bono" class="split">Regala <span class="c2">un detalle.</span></h2>
+      <p class="lead" data-r style="--d:.1s">Elige el valor y escribe su nombre. Te lo enviamos listo para entregar.</p>
+      <div class="vals" id="vals" role="group" aria-label="Valor del bono" data-r style="--d:.15s">
+        <button type="button" aria-pressed="false" data-v="50000">$50.000</button>
+        <button type="button" aria-pressed="true" data-v="85000">$85.000</button>
+        <button type="button" aria-pressed="false" data-v="130000">$130.000</button>
+      </div>
+      <div class="who" data-r style="--d:.2s"><label for="gname">¿Para quién es?</label><input type="text" id="gname" placeholder="Su nombre (opcional)" maxlength="24" autocomplete="off"></div>
+      <div data-r style="--d:.25s"><a class="btn ink mag" id="gsend" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg><span>Pedir el bono</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISÍTANOS: reloj de la agenda -->
+<section class="band dark loc" id="ubicacion" aria-labelledby="h-ubi">
+  <div class="wrap">
+    <div>
+      <h2 class="addr split" id="h-ubi">Carrera 5 #8-24<small>Los Alpes</small></h2>
+      <div class="ctas" data-r style="--d:.1s">
+        <a class="btn gold mag" href="https://www.google.com/maps/search/?api=1&amp;query=Carrera+5+%238-24+Los+Alpes" target="_blank" rel="noopener"><span>Cómo llegar</span></a>
+        <a class="btn line mag" href="https://waze.com/ul?q=Carrera%205%20%238-24%20Los%20Alpes&amp;navigate=yes" target="_blank" rel="noopener"><span>Abrir en Waze</span></a>
+      </div>
+      <ul class="reach" data-r style="--d:.15s">
+        <li><span>WhatsApp</span><a class="wa-gen" href="#" target="_blank" rel="noopener">310 545 4198</a></li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/diananino.nails/" target="_blank" rel="noopener">@diananino.nails</a></li>
+      </ul>
+    </div>
+    <div data-r style="--d:.1s">
+      <div class="dial" id="dial">
+        <svg viewBox="0 0 400 400" aria-hidden="true"><g id="ticks"></g><g class="hand" id="hand"><line x1="200" y1="40" x2="200" y2="74"/><circle cx="200" cy="34" r="4.5"/></g></svg>
+        <p class="mid" id="live"><b></b><span></span></p>
+      </div>
+      <ol class="week" id="week" aria-hidden="true"><li>L</li><li>M</li><li>M</li><li>J</li><li>V</li><li>S</li><li class="off">D</li></ol>
+      <p class="hrs">Lunes a sábado, de 8:00 a.m. a 7:00 p.m.</p>
+    </div>
+    <div class="before">
+      <h3 class="split">Antes de tu cita</h3>
+      <div class="cols">
+        <div data-line data-r><h4>Abono</h4><p>Algunos servicios se separan con $20.000, por Bancolombia, Nequi o llave.</p></div>
+        <div data-line data-r style="--d:.08s"><h4>Cambios</h4><p>Si necesitas mover tu cita, avísanos con una o dos horas de anticipación.</p></div>
+        <div data-line data-r style="--d:.16s"><h4>Llegada</h4><p>Te esperamos hasta 15 minutos. Sin reserva también, si hay espacio.</p></div>
+        <div data-line data-r style="--d:.24s"><h4>Pagos</h4><p>Efectivo, Nequi o transferencia.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p class="big" id="bigline">La belleza está en los detalles.</p>
+  <div class="row">
+    <img class="lg" src="imagenes/logo-horizontal.png" alt="Diana Niño Nail Suite" loading="lazy" width="881" height="225">
+    <div class="soc">
+      <a href="https://www.instagram.com/diananino.nails/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@diananino.nails" target="_blank" rel="noopener">TikTok</a>
+      <a class="wa-gen" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <p class="by">Página por GRAJA</p>
+  </div>
+</footer>
+
+<a class="fab wa-gen" id="fab" href="#" target="_blank" rel="noopener" aria-label="Escribir a Diana por WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
+
+<dialog class="lbx" id="lbx" aria-label="Foto del trabajo">
+  <img id="lbimg" src="imagenes/unas-ciruela.webp" alt="" loading="lazy" width="1274" height="1545">
+  <button class="ctl x" type="button" data-a="close" aria-label="Cerrar"><svg viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
+  <button class="ctl pv2" type="button" data-a="prev" aria-label="Foto anterior"><svg viewBox="0 0 18 18"><path d="M11 3L5 9l6 6"/></svg></button>
+  <button class="ctl nx" type="button" data-a="next" aria-label="Foto siguiente"><svg viewBox="0 0 18 18"><path d="M7 3l6 6-6 6"/></svg></button>
+  <span class="cnt" id="lbcnt"></span>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol></svg>
+
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE=matchMedia('(pointer:fine)').matches;
+const WA='https://wa.me/573105454198?text=', wa=t=>WA+encodeURIComponent(t);
+const fmt=n=>'$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t;
+$$('.wa-gen').forEach(a=>a.href=wa('Hola Diana, vi tu página y me gustaría reservar una cita.'));
+
+/* ---------- contador de dígitos rodantes (Lusion) ---------- */
+function odometer(el,opts={}){
+  let mask='';
+  el.setAttribute('aria-hidden','true');
+  return str=>{
+    const m=str.replace(/\d/g,'#');
+    if(m!==mask){
+      mask=m;
+      el.innerHTML=[...str].map(c=>/\d/.test(c)
+        ?`<span class="col"><span class="strip">${'0123456789'.split('').map(d=>`<span>${d}</span>`).join('')}</span></span>`
+        :`<span class="ch">${c}</span>`).join('');
+      void el.offsetWidth;
+    }
+    if(!el._w){const t=document.createElement('span');t.style.cssText='position:absolute;visibility:hidden;white-space:nowrap';el.appendChild(t);el._w=[...'0123456789'].map(d=>{t.textContent=d;return t.getBoundingClientRect().width});t.remove();if(!el._w[0])el._w=null}
+    const cols=el.querySelectorAll('.col');let k=0;
+    [...str].forEach((c,i)=>{if(/\d/.test(c)){const col=cols[k++],s=col.firstChild;
+      s.style.setProperty('--dl',(opts.stagger?k*opts.stagger:0)+'s');s.style.transform=`translateY(${-(+c)*10}%)`;if(el._w)col.style.width=el._w[+c]+'px';
+      col.classList.toggle('dim',!!opts.dimLead&&i<str.length-1&&/^0+$/.test(str.slice(0,i+1)));}});
+  };
+}
+
+/* ---------- títulos partidos en palabras (SplitText) ---------- */
+function split(el){
+  let i=0;
+  const walk=n=>[...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){
+      const f=document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(w=>{
+        if(!w)return;
+        if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(' '));return}
+        const o=document.createElement('span');o.className='w';
+        const s=document.createElement('span');s.textContent=w;s.style.setProperty('--i',i++);
+        o.appendChild(s);f.appendChild(o);
+      });
+      c.replaceWith(f);
+    }else if(c.tagName!=='SMALL')walk(c);
+  });
+  walk(el);
+}
+$$('.split').forEach(split);
+
+/* ---------- revelado ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px',threshold:.1});
+$$('[data-r],[data-line],.split').forEach(el=>{if(!el.closest('.hero'))io.observe(el)});
+
+/* ---------- carga ---------- */
+const pre=$('#pre'),preNum=odometer($('#preNum'),{dimLead:true}),preBar=$('#pre .bar i');
+preNum('000');
+(function boot(){
+  const t0=performance.now(),MIN=RM?0:1150;let prog=0,done=false,last=-1;
+  Promise.race([Promise.all([document.fonts?document.fonts.ready:0,new Promise(r=>{const i=$('#tA');i.complete?r():(i.onload=i.onerror=r)})]),new Promise(r=>setTimeout(r,2600))]).then(()=>done=true);
+  requestAnimationFrame(()=>pre.classList.add('go'));
+  (function tick(now){
+    const tp=MIN?Math.min(1,(now-t0)/MIN):1;const goal=done?tp:Math.min(tp,.86);
+    prog=Math.max(prog,goal);const v=Math.round(prog*100);
+    if(v!==last){last=v;preNum(String(v).padStart(3,'0'))}
+    preBar.style.transform=`scaleX(${prog})`;
+    if(prog>=1){setTimeout(()=>{pre.classList.add('out');document.documentElement.classList.add('loaded');$('#h1').classList.add('in');setTimeout(()=>pre.remove(),1200)},RM?0:260);return}
+    requestAnimationFrame(tick);
+  })(t0);
+})();
+
+/* ---------- botones magnéticos ---------- */
+if(FINE&&!RM){
+  $$('.mag').forEach(b=>{
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.32}px)`});
+    b.addEventListener('pointerleave',()=>{b.style.transition='transform .8s cubic-bezier(.16,1,.3,1),color .55s,border-color .55s';b.style.transform='';setTimeout(()=>b.style.transition='',800)});
+  });
+}
+
+/* ================================================================
+   LACA VIVA — simulación de fluido (técnica de Unseen)
+   advección → curl/vorticidad → divergencia → presión (Jacobi)
+   → resta de gradiente. El trazo es una línea entre la posición
+   anterior y la actual, escalada por la velocidad.
+   ================================================================ */
+const TONES=[
+  {n:'Ciruela',img:'imagenes/unas-ciruela.webp',ar:1274/1545,alt:'Uñas cortas en tono ciruela con brillo espejo',sw:'#5e1f4a',c:[.46,.10,.34]},
+  {n:'Vino',img:'imagenes/unas-vino.webp',ar:902/1600,alt:'Seis fotos de uñas cortas en tonos vino y rojo cereza con brillo',sw:'#5c1020',c:[.52,.06,.13]},
+  {n:'Nude con brillo',img:'imagenes/unas-nude-brillo.webp',ar:900/1540,alt:'Cuatro fotos de uñas nude lechoso con destellos plateados en la punta',sw:'#e2cfc8',c:[.80,.66,.62]},
+  {n:'Rosa y vino',img:'imagenes/unas-rosa-vino.webp',ar:900/1600,alt:'Uñas rosa con destellos combinadas con una uña en vino',sw:'linear-gradient(90deg,#e8bcc4 50%,#5c1020 50%)',c:[.82,.55,.60]},
+  {n:'Chocolate',img:'imagenes/unas-chocolate.webp',ar:900/1600,alt:'Uñas en tono chocolate combinadas con nude y destellos',sw:'#5b3d33',c:[.44,.27,.20]},
+  {n:'Limón',img:'imagenes/unas-limon.webp',ar:1290/1578,alt:'Uñas en amarillo limón pastel con brillo',sw:'#e2d36a',c:[.80,.72,.30]}
+];
+let tone=0;
+const swUl=$('#sw'),tName=$('#tName');
+let front=$('#tA'),back=$('#tB');const tcard=$('.tcard');tcard.style.setProperty('--ar',TONES[0].ar.toFixed(4));
+TONES.forEach((t,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';
+  b.style.setProperty('--c',t.sw);if(t.sw.includes('gradient'))b.style.background=t.sw;b.setAttribute('aria-label','Tono '+t.n);b.setAttribute('aria-pressed',i===0);
+  b.addEventListener('click',()=>pickTone(i));li.appendChild(b);swUl.appendChild(li)});
+function pickTone(i){
+  if(i===tone)return;tone=i;const t=TONES[i];
+  $$('#sw button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));tName.textContent=t.n;tcard.style.setProperty('--ar',t.ar.toFixed(4));
+  const show=()=>{const nb=back,of=front;nb.style.zIndex=2;of.style.zIndex=1;nb.alt=t.alt;of.alt='';
+    nb.classList.remove('back');nb.classList.add('show');
+    setTimeout(()=>{of.style.transition='none';of.classList.remove('show');of.classList.add('back');void of.offsetWidth;of.style.transition=''},1250);
+    front=nb;back=of;};
+  back.onload=null;if(back.getAttribute('src')===t.img&&back.complete)show();else{back.onload=show;back.src=t.img}
+  if(fluid)fluid.stroke();
+}
+(window.requestIdleCallback||setTimeout)(()=>TONES.slice(1).forEach(t=>{const i=new Image();i.src=t.img}),{timeout:3500});
+
+const fluid=RM?null:makeFluid($('#fluid'));
+if(!fluid)$('#fluid').style.background='radial-gradient(70% 60% at 72% 40%,#3b1631,#161413 72%)';
+
+function makeFluid(canvas){
+  const P={alpha:false,depth:false,stencil:false,antialias:false,preserveDrawingBuffer:false};
+  let gl=canvas.getContext('webgl2',P);const G2=!!gl;
+  if(!gl)gl=canvas.getContext('webgl',P)||canvas.getContext('experimental-webgl',P);
+  if(!gl)return null;
+  let hf,linear;
+  if(G2){gl.getExtension('EXT_color_buffer_float');linear=true}
+  else{hf=gl.getExtension('OES_texture_half_float');linear=!!gl.getExtension('OES_texture_half_float_linear')}
+  const HT=G2?gl.HALF_FLOAT:(hf&&hf.HALF_FLOAT_OES);
+  if(!HT)return null;
+  gl.clearColor(0,0,0,1);
+  function supported(iF,f){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D,0,iF,4,4,0,f,HT,null);const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);
+    const ok=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;gl.deleteTexture(t);gl.deleteFramebuffer(fb);return ok}
+  function fmtFor(iF,f){if(supported(iF,f))return{i:iF,f};
+    if(G2){if(iF===gl.R16F)return fmtFor(gl.RG16F,gl.RG);if(iF===gl.RG16F)return fmtFor(gl.RGBA16F,gl.RGBA)}return null}
+  const RGBA=G2?fmtFor(gl.RGBA16F,gl.RGBA):fmtFor(gl.RGBA,gl.RGBA);
+  const RG=G2?fmtFor(gl.RG16F,gl.RG):RGBA, R=G2?fmtFor(gl.R16F,gl.RED):RGBA;
+  if(!RGBA||!RG||!R)return null;
+
+  const HDR=`precision highp float;precision highp sampler2D;varying vec2 vUv,vL,vR,vT,vB;uniform vec2 texelSize;`;
+  const VS=`precision highp float;attribute vec2 aPos;varying vec2 vUv,vL,vR,vT,vB;uniform vec2 texelSize;
+    void main(){vUv=aPos*.5+.5;vL=vUv-vec2(texelSize.x,0.);vR=vUv+vec2(texelSize.x,0.);vT=vUv+vec2(0.,texelSize.y);vB=vUv-vec2(0.,texelSize.y);gl_Position=vec4(aPos,0.,1.);}`;
+  const FS={
+    clear:`${HDR}uniform sampler2D uT;uniform float value;void main(){gl_FragColor=value*texture2D(uT,vUv);}`,
+    splat:`${HDR}uniform sampler2D uT;uniform float aspect,radius;uniform vec4 color;uniform vec2 pa,pb;
+      float sdLine(vec2 p,vec2 a,vec2 b){vec2 q=p-a,ba=b-a;float h=clamp(dot(q,ba)/max(dot(ba,ba),1e-7),0.,1.);return length(q-ba*h);}
+      void main(){vec2 p=vec2(vUv.x*aspect,vUv.y),a=vec2(pa.x*aspect,pa.y),b=vec2(pb.x*aspect,pb.y);float d=sdLine(p,a,b);
+      gl_FragColor=texture2D(uT,vUv)+exp(-d*d/radius)*color;}`,
+    advect:`${HDR}uniform sampler2D uVel,uSrc;uniform vec2 dyeTexel;uniform float dt,diss;
+      vec4 bil(sampler2D s,vec2 uv,vec2 ts){vec2 st=uv/ts-.5;vec2 i=floor(st),f=fract(st);
+        vec4 a=texture2D(s,(i+vec2(.5,.5))*ts),b=texture2D(s,(i+vec2(1.5,.5))*ts),c=texture2D(s,(i+vec2(.5,1.5))*ts),d=texture2D(s,(i+vec2(1.5,1.5))*ts);
+        return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
+      void main(){
+      #ifdef MANUAL
+        vec2 co=vUv-dt*bil(uVel,vUv,texelSize).xy*texelSize;vec4 r=bil(uSrc,co,dyeTexel);
+      #else
+        vec2 co=vUv-dt*texture2D(uVel,vUv).xy*texelSize;vec4 r=texture2D(uSrc,co);
+      #endif
+        gl_FragColor=r/(1.+diss*dt);}`,
+    div:`${HDR}uniform sampler2D uVel;void main(){float L=texture2D(uVel,vL).x,R=texture2D(uVel,vR).x,T=texture2D(uVel,vT).y,B=texture2D(uVel,vB).y;
+      vec2 C=texture2D(uVel,vUv).xy;if(vL.x<0.)L=-C.x;if(vR.x>1.)R=-C.x;if(vT.y>1.)T=-C.y;if(vB.y<0.)B=-C.y;gl_FragColor=vec4(.5*(R-L+T-B),0.,0.,1.);}`,
+    curl:`${HDR}uniform sampler2D uVel;void main(){float L=texture2D(uVel,vL).y,R=texture2D(uVel,vR).y,T=texture2D(uVel,vT).x,B=texture2D(uVel,vB).x;gl_FragColor=vec4(.5*(R-L-T+B),0.,0.,1.);}`,
+    vort:`${HDR}uniform sampler2D uVel,uCurl;uniform float curl,dt;void main(){float L=texture2D(uCurl,vL).x,R=texture2D(uCurl,vR).x,T=texture2D(uCurl,vT).x,B=texture2D(uCurl,vB).x,C=texture2D(uCurl,vUv).x;
+      vec2 f=.5*vec2(abs(T)-abs(B),abs(R)-abs(L));f/=length(f)+1e-4;f*=curl*C;f.y*=-1.;vec2 v=texture2D(uVel,vUv).xy+f*dt;gl_FragColor=vec4(clamp(v,-1000.,1000.),0.,1.);}`,
+    pres:`${HDR}uniform sampler2D uP,uDiv;void main(){float L=texture2D(uP,vL).x,R=texture2D(uP,vR).x,T=texture2D(uP,vT).x,B=texture2D(uP,vB).x,d=texture2D(uDiv,vUv).x;gl_FragColor=vec4((L+R+B+T-d)*.25,0.,0.,1.);}`,
+    grad:`${HDR}uniform sampler2D uP,uVel;void main(){float L=texture2D(uP,vL).x,R=texture2D(uP,vR).x,T=texture2D(uP,vT).x,B=texture2D(uP,vB).x;vec2 v=texture2D(uVel,vUv).xy-vec2(R-L,T-B);gl_FragColor=vec4(v,0.,1.);}`,
+    /* la laca: normales desde la densidad, brillo especular, reflejo del aro de luz,
+       fresnel y difuminado con ruido entrelazado (aproximación de ruido azul, Lusion) */
+    show:`${HDR}uniform sampler2D uT;uniform vec2 light;uniform vec3 bg;uniform float aspect;
+      void main(){
+        vec4 d=texture2D(uT,vUv);float a=clamp(d.a,0.,1.4);
+        float hL=texture2D(uT,vL).a,hR=texture2D(uT,vR).a,hT=texture2D(uT,vT).a,hB=texture2D(uT,vB).a;
+        vec3 n=normalize(vec3((hL-hR)*2.4,(hB-hT)*2.4,1.));
+        vec3 col=clamp(d.rgb/max(d.a,1e-3),0.,1.);
+        float cov=smoothstep(.02,.6,a);
+        vec3 base=mix(bg,col*(.42+.3*cov),cov*.92);
+        vec2 p=vec2(vUv.x*aspect,vUv.y),lp=vec2(light.x*aspect,light.y);
+        vec3 L=normalize(vec3(lp-p,.75));vec3 V=vec3(0.,0.,1.);
+        float dif=max(dot(n,L),0.);
+        float sp=pow(max(dot(reflect(-L,n),V),0.),70.)*cov;
+        vec3 Rf=reflect(-V,n);
+        float ring=smoothstep(.14,0.,abs(length(Rf.xy*3.2-vec2(.2,.1))-.6))*cov;
+        float fr=pow(1.-n.z,2.)*cov;
+        vec3 c=base*(.78+.3*dif)+sp*vec3(1.,.94,.86)*.95+ring*vec3(.96,.9,.82)*.16+fr*col*.5;
+        float ign=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+        c+=(ign-.5)*(1.5/255.);
+        gl_FragColor=vec4(c,1.);}`
+  };
+  function sh(t,s,k){const o=gl.createShader(t);gl.shaderSource(o,(k?k.map(x=>'#define '+x+'\n').join(''):'')+s);gl.compileShader(o);
+    if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return null}return o}
+  const vs=sh(gl.VERTEX_SHADER,VS);if(!vs)return null;
+  function prog(src,k){const f=sh(gl.FRAGMENT_SHADER,src,k);if(!f)return null;const p=gl.createProgram();gl.attachShader(p,vs);gl.attachShader(p,f);
+    gl.bindAttribLocation(p,0,'aPos');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))return null;
+    const u={};const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const nm=gl.getActiveUniform(p,i).name;u[nm]=gl.getUniformLocation(p,nm)}return{p,u}}
+  const PR={};for(const k in FS){PR[k]=prog(FS[k],k==='advect'&&!linear?['MANUAL']:null);if(!PR[k])return null}
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,-1,1,1,1,1,-1]),gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array([0,1,2,0,2,3]),gl.STATIC_DRAW);
+  gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(0);
+  const blit=t=>{if(t){gl.viewport(0,0,t.w,t.h);gl.bindFramebuffer(gl.FRAMEBUFFER,t.fb)}else{gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0)};
+  function fbo(w,h,F,filt){gl.activeTexture(gl.TEXTURE0);const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,filt);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,filt);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D,0,F.i,w,h,0,F.f,HT,null);const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT);
+    return{t,fb,w,h,tx:1/w,ty:1/h,bind(id){gl.activeTexture(gl.TEXTURE0+id);gl.bindTexture(gl.TEXTURE_2D,t);return id}}}
+  function dbl(w,h,F,filt){let a=fbo(w,h,F,filt),b=fbo(w,h,F,filt);return{get read(){return a},get write(){return b},swap(){const t=a;a=b;b=t},w,h,tx:1/w,ty:1/h}}
+  const res=r=>{let ar=gl.drawingBufferWidth/gl.drawingBufferHeight;if(ar<1)ar=1/ar;const mn=Math.round(r),mx=Math.round(r*ar);
+    return gl.drawingBufferWidth>gl.drawingBufferHeight?{w:mx,h:mn}:{w:mn,h:mx}};
+  const MOB=innerWidth<900;
+  const CFG={sim:MOB?96:128,dye:MOB?384:640,velDiss:2.2,dyeDiss:.32,pressure:.8,iter:MOB?14:20,curl:4.5,radius:.0012,force:4200};
+  let dye,vel,divg,crl,pres;
+  function resize(){const dpr=Math.min(devicePixelRatio||1,MOB?1.25:1.5);const w=Math.max(1,Math.round(canvas.clientWidth*dpr)),h=Math.max(1,Math.round(canvas.clientHeight*dpr));
+    if(canvas.width===w&&canvas.height===h&&dye)return;canvas.width=w;canvas.height=h;
+    const s=res(CFG.sim),d=res(CFG.dye),flt=linear?gl.LINEAR:gl.NEAREST;
+    dye=dbl(d.w,d.h,RGBA,flt);vel=dbl(s.w,s.h,RG,flt);divg=fbo(s.w,s.h,R,gl.NEAREST);crl=fbo(s.w,s.h,R,gl.NEAREST);pres=dbl(s.w,s.h,R,gl.NEAREST)}
+  resize();
+  const use=k=>{gl.useProgram(PR[k].p);return PR[k].u};
+  function splat(ax,ay,bx,by,dx,dy,c,amt){
+    const ar=canvas.width/canvas.height,sp=clamp(Math.hypot(dx,dy)*60,.5,1.5),rk=ar>1?1:1.6;
+    let u=use('splat');gl.uniform1i(u.uT,vel.read.bind(0));gl.uniform1f(u.aspect,ar);gl.uniform2f(u.pa,ax,ay);gl.uniform2f(u.pb,bx,by);
+    gl.uniform1f(u.radius,CFG.radius*sp*rk);gl.uniform4f(u.color,dx*CFG.force,dy*CFG.force,0,0);gl.uniform2f(u.texelSize,vel.tx,vel.ty);blit(vel.write);vel.swap();
+    u=use('splat');gl.uniform1i(u.uT,dye.read.bind(0));gl.uniform1f(u.aspect,ar);gl.uniform2f(u.pa,ax,ay);gl.uniform2f(u.pb,bx,by);
+    gl.uniform1f(u.radius,CFG.radius*1.25*sp*rk);gl.uniform4f(u.color,c[0]*amt,c[1]*amt,c[2]*amt,amt);gl.uniform2f(u.texelSize,dye.tx,dye.ty);blit(dye.write);dye.swap();
+  }
+  function step(dt){
+    gl.disable(gl.BLEND);let u;
+    u=use('curl');gl.uniform2f(u.texelSize,vel.tx,vel.ty);gl.uniform1i(u.uVel,vel.read.bind(0));blit(crl);
+    u=use('vort');gl.uniform2f(u.texelSize,vel.tx,vel.ty);gl.uniform1i(u.uVel,vel.read.bind(0));gl.uniform1i(u.uCurl,crl.bind(1));gl.uniform1f(u.curl,CFG.curl);gl.uniform1f(u.dt,dt);blit(vel.write);vel.swap();
+    u=use('div');gl.uniform2f(u.texelSize,vel.tx,vel.ty);gl.uniform1i(u.uVel,vel.read.bind(0));blit(divg);
+    u=use('clear');gl.uniform1i(u.uT,pres.read.bind(0));gl.uniform1f(u.value,CFG.pressure);gl.uniform2f(u.texelSize,vel.tx,vel.ty);blit(pres.write);pres.swap();
+    u=use('pres');gl.uniform2f(u.texelSize,vel.tx,vel.ty);gl.uniform1i(u.uDiv,divg.bind(0));
+    for(let i=0;i<CFG.iter;i++){gl.uniform1i(u.uP,pres.read.bind(1));blit(pres.write);pres.swap()}
+    u=use('grad');gl.uniform2f(u.texelSize,vel.tx,vel.ty);gl.uniform1i(u.uP,pres.read.bind(0));gl.uniform1i(u.uVel,vel.read.bind(1));blit(vel.write);vel.swap();
+    u=use('advect');gl.uniform2f(u.texelSize,vel.tx,vel.ty);if(u.dyeTexel)gl.uniform2f(u.dyeTexel,vel.tx,vel.ty);const vid=vel.read.bind(0);gl.uniform1i(u.uVel,vid);gl.uniform1i(u.uSrc,vid);
+    gl.uniform1f(u.dt,dt);gl.uniform1f(u.diss,CFG.velDiss);blit(vel.write);vel.swap();
+    if(u.dyeTexel)gl.uniform2f(u.dyeTexel,dye.tx,dye.ty);gl.uniform1i(u.uVel,vel.read.bind(0));gl.uniform1i(u.uSrc,dye.read.bind(1));gl.uniform1f(u.diss,CFG.dyeDiss);blit(dye.write);dye.swap();
+  }
+  let light=[.72,.7],lightT=[.72,.7];
+  function render(){const u=use('show');gl.uniform2f(u.texelSize,dye.tx*1.5,dye.ty*1.5);gl.uniform1i(u.uT,dye.read.bind(0));
+    gl.uniform2f(u.light,light[0],light[1]);gl.uniform3f(u.bg,.086,.078,.075);gl.uniform1f(u.aspect,canvas.width/canvas.height);blit(null)}
+
+  /* puntero: dedo, mouse y pincel automático (tweenMousePos de Unseen) */
+  let prev=null,lastUser=-9e9,auto=null,wait=.25;
+  function feed(x,y,user){
+    if(prev){const dx=x-prev[0],dy=y-prev[1];if(Math.abs(dx)+Math.abs(dy)>1e-5)splat(prev[0],prev[1],x,y,dx,dy,TONES[tone].c,clamp(Math.hypot(dx,dy)*22,.16,.55))}
+    prev=[x,y];lightT=[x,y+.12];if(user)lastUser=performance.now();
+  }
+  const toUv=(cx,cy)=>{const r=canvas.getBoundingClientRect();return[(cx-r.left)/r.width,1-(cy-r.top)/r.height]};
+  const hero=canvas.parentElement;
+  hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const[x,y]=toUv(e.clientX,e.clientY);auto=null;feed(x,y,true)},{passive:true});
+  hero.addEventListener('pointerleave',()=>prev=null);
+  hero.addEventListener('touchstart',e=>{const t=e.touches[0];prev=toUv(t.clientX,t.clientY);auto=null;lastUser=performance.now()},{passive:true});
+  hero.addEventListener('touchmove',e=>{const t=e.touches[0];const[x,y]=toUv(t.clientX,t.clientY);feed(x,y,true)},{passive:true});
+  hero.addEventListener('touchend',()=>prev=null,{passive:true});
+  // trazo de pincel: curva en S, como el pétalo del monograma
+  function newStroke(){
+    const mob=canvas.width<canvas.height,s=Math.random();
+    const x0=mob?.12+s*.25:.55+s*.12,y0=mob?.88:.84,x3=mob?.9-s*.2:.93-s*.08,y3=mob?.62:.2;
+    return{t:0,dur:2.1+Math.random()*.8,p:[[x0,y0],[x0+.32,y0-.06],[x3-.32,y3+.12],[x3,y3]]};
+  }
+  const bez=(p,t)=>{const m=1-t;return[0,1].map(k=>m*m*m*p[0][k]+3*m*m*t*p[1][k]+3*m*t*t*p[2][k]+t*t*t*p[3][k])};
+  function autopilot(dt,now){
+    if(now-lastUser<2600)return;
+    if(!auto){wait-=dt;if(wait>0)return;auto=newStroke();prev=null}
+    auto.t+=dt/auto.dur;const t=Math.min(1,auto.t),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+    const[x,y]=bez(auto.p,e);feed(x,y,false);
+    if(auto.t>=1){auto=null;prev=null;wait=1.3+Math.random()}
+  }
+  let running=false,lt=0;
+  function frame(now){if(!running)return;const dt=Math.min((now-lt)/1000,.016666);lt=now;
+    resize();autopilot(dt,now);light[0]=lerp(light[0],lightT[0],.05);light[1]=lerp(light[1],lightT[1],.05);step(dt);render();requestAnimationFrame(frame)}
+  function start(){if(running||document.hidden)return;running=true;lt=performance.now();requestAnimationFrame(frame)}
+  new IntersectionObserver(es=>{es[0].isIntersecting?start():running=false}).observe(hero);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)running=false;else if(hero.getBoundingClientRect().bottom>0)start()});
+  return{stroke(){lastUser=-9e9;auto=newStroke();prev=null}};
+}
+
+/* ---------- curva suave cerrada (Catmull-Rom → Bézier) ---------- */
+function smooth(pts,dp){const n=pts.length,f=v=>v.toFixed(dp);let d=`M${f(pts[0][0])} ${f(pts[0][1])}`;
+  for(let i=0;i<n;i++){const p0=pts[(i-1+n)%n],p1=pts[i],p2=pts[(i+1)%n],p3=pts[(i+2)%n];
+    d+=`C${f(p1[0]+(p2[0]-p0[0])/6)} ${f(p1[1]+(p2[1]-p0[1])/6)} ${f(p2[0]-(p3[0]-p1[0])/6)} ${f(p2[1]-(p3[1]-p1[1])/6)} ${f(p2[0])} ${f(p2[1])}`}
+  return d+'Z'}
+
+/* ---------- PAUSA: la gota de laca que respira ---------- */
+const ritual=$('#ritual'),rail=$('.r-prog .rail i'),rlabs=$$('.r-prog span'),momLis=$$('#moms li'),skG=$$('#sketch g'),diana=$('#diana');
+const dropP=$('#dropP'),dgs=['#dg0','#dg1','#dg2'].map(q=>$(q));
+// un color y una forma por momento: nude (bebida), champaña (exfoliación), vino (esmaltado), rosa arena (aromas)
+const MC=[[232,213,200],[184,154,122],[128,30,62],[214,178,168]];
+const MS=[[.07,2,.0,.05,3,1.1,.025,5,.3],[.05,2,1.6,.08,3,.2,.02,6,2.1],[.09,2,2.8,.03,4,.9,.03,5,1.4],[.04,3,.6,.06,2,2.2,.03,6,.8]];
+let mom=-1,dc=[...MC[0]],dsh=[...MS[0]];
+function setMom(i){if(i===mom)return;mom=i;
+  momLis.forEach((l,k)=>l.classList.toggle('on',k===i));rlabs.forEach((l,k)=>l.classList.toggle('on',k===i));skG.forEach((g,k)=>g.classList.toggle('on',k===i))}
+const mix=(c,t,k)=>c.map((v,j)=>Math.round(v+(t[j]-v)*k));
+const rgb=c=>`rgb(${c[0]},${c[1]},${c[2]})`;
+function drawDrop(t){
+  const br=1+.028*Math.sin(t*Math.PI*2/8),pts=[],N=12,R=33*br;
+  for(let k=0;k<N;k++){const a=k/N*Math.PI*2;let r=1;
+    for(let j=0;j<9;j+=3)r+=dsh[j]*Math.sin(dsh[j+1]*a+dsh[j+2]+t*(.35+j*.05));
+    pts.push([50+Math.cos(a)*R*r,50+Math.sin(a)*R*r*.96])}
+  dropP.setAttribute('d',smooth(pts,2));
+  dgs[0].setAttribute('stop-color',rgb(mix(dc,[255,250,244],.38)));dgs[1].setAttribute('stop-color',rgb(dc));dgs[2].setAttribute('stop-color',rgb(mix(dc,[22,20,19],.55)));
+}
+let dropOn=false,dRun=false;
+function dloop(now){if(!dropOn){dRun=false;return}
+  const k=mom<0?0:mom;for(let j=0;j<3;j++)dc[j]=lerp(dc[j],MC[k][j],.05);for(let j=0;j<9;j++)dsh[j]=lerp(dsh[j],MS[k][j],.03);
+  drawDrop(now/1000);requestAnimationFrame(dloop)}
+if(RM)drawDrop(0);
+else new IntersectionObserver(es=>{dropOn=es[0].isIntersecting;if(dropOn&&!dRun){dRun=true;requestAnimationFrame(dloop)}}).observe(ritual);
+setMom(0);
+
+/* ---------- escenas manejadas por el scroll ---------- */
+const nav=$('#nav'),pouch=$('#pouch'),seal=$('#pouch .seal'),steps=$$('.pouch .steps li'),hygImg=$('#hygImg'),big=$('#bigline');
+let lastY=scrollY,ticking=false;
+big.innerHTML=big.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
+const bigW=[...big.children];
+function onScroll(){
+  ticking=false;const y=scrollY,vh=innerHeight;
+  if(y>vh*.9&&y>lastY+4)nav.classList.add('hide');else if(y<lastY-4||y<80)nav.classList.remove('hide');
+  lastY=y;
+  if(!RM){
+    const r=ritual.getBoundingClientRect();const p=clamp(-r.top/Math.max(1,r.height-vh),0,1);
+    rail.style.transform=`scaleX(${p.toFixed(4)})`;
+    setMom(Math.min(3,Math.floor(p*4.001)));
+    diana.style.setProperty('--dy',((1-p)*26).toFixed(1)+'px');
+  }
+  const pr=pouch.getBoundingClientRect();const pp=clamp((vh*.88-pr.top)/(pr.height*.95),0,1);
+  const n=Math.floor(pp*5.6);steps.forEach((li,i)=>li.classList.toggle('ok',i<n));
+  pouch.style.setProperty('--ind',clamp((pp-.6)/.35,0,1).toFixed(3));seal.style.setProperty('--seal',clamp((pp-.7)/.3,0,1).toFixed(3));
+  pouch.classList.toggle('done',pp>=.98);
+  const hr=hygImg.parentElement.getBoundingClientRect();hygImg.style.setProperty('--py',(-clamp((vh-hr.top)/(vh+hr.height),0,1)*16).toFixed(1)+'%');
+  const br=big.getBoundingClientRect();const bp=clamp((vh*.9-br.top)/(vh*.45),0,1);
+  bigW.forEach((w,i)=>w.style.setProperty('--o',clamp(.14+(bp*(bigW.length+1)-i)*.86,.14,1).toFixed(2)));
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',onScroll,{passive:true});
+onScroll();
+
+/* ---------- CARTA + RESERVA ---------- */
+const S=[
+ {id:'semi',g:'unas',n:'Semipermanente',m:'semipermanente',p:50000,d:'45 min a 1 h 30'},
+ {id:'rubber',g:'unas',n:'Base Rubber',m:'base Rubber',p:85000},
+ {id:'cub',g:'unas',n:'Cubrimiento',m:'cubrimiento',p:85000},
+ {id:'acr',g:'unas',n:'Acrílicas híbridas',m:'acrílicas híbridas',p:130000,from:1,d:'2 h 30',dep:1},
+ {id:'press',g:'unas',n:'Press on',m:'press on',p:95000,dep:1},
+ {id:'trad',g:'unas',n:'Manicure tradicional',m:'manicure tradicional',p:30000},
+ {id:'c1',g:'combos',n:'Semipermanente con base Rubber',m:'semipermanente con base Rubber',p:85000},
+ {id:'c2',g:'combos',n:'Press on con semipermanente',m:'press on con semipermanente',p:95000,dep:1},
+ {id:'spa',g:'spa',n:'Spa de manos o pies',m:'spa de manos o pies',p:27000},
+ {id:'camb',g:'spa',n:'Cambio de esmalte',m:'cambio de esmalte',p:25000},
+ {id:'ra',g:'spa',n:'Retiro de acrílico o gel',m:'retiro de acrílico o gel',p:20000},
+ {id:'rs',g:'spa',n:'Retiro de semipermanente',m:'retiro de semipermanente',p:15000}
+];
+const X=[
+ {id:'dis',n:'Diseño',m:'diseño',p:0,lab:'se cotiza'},
+ {id:'spa',n:'Spa de manos o pies',m:'spa de manos o pies',p:27000},
+ {id:'rs',n:'Retiro de semi',m:'retiro de semipermanente',p:15000},
+ {id:'ra',n:'Retiro de acrílico',m:'retiro de acrílico',p:20000}
+];
+const DAYS=[['Lun','el lunes'],['Mar','el martes'],['Mié','el miércoles'],['Jue','el jueves'],['Vie','el viernes'],['Sáb','el sábado']];
+const SLOTS=[['Mañana','en la mañana'],['Mediodía','al mediodía'],['Tarde','en la tarde']];
+const st={svc:'semi',ex:new Set(),day:1,slot:2,name:''};
+const sel=$('#svc');
+[['unas','Uñas'],['combos','Combinaciones'],['spa','Spa y retiros']].forEach(([g,l])=>{
+  const og=document.createElement('optgroup');og.label=l;
+  S.filter(s=>s.g===g).forEach(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=s.n;og.appendChild(o)});
+  sel.appendChild(og);
+  const ul=$(`[data-group="${g}"]`);
+  S.filter(s=>s.g===g).forEach(s=>{const li=document.createElement('li');
+    li.innerHTML=`<button type="button" class="item" data-s="${s.id}"><span><span class="n">${s.n}</span>${s.d?`<small>Duración: ${s.d}</small>`:''}</span><span class="dots" aria-hidden="true"></span><span class="p">${s.from?'<em>desde</em>':''}${fmt(s.p)}</span></button>`;
+    ul.appendChild(li)});
+});
+$$('.item').forEach(b=>b.addEventListener('click',()=>{st.svc=b.dataset.s;render();
+  if(innerWidth<900)$('#reserva').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}));
+sel.addEventListener('change',()=>{st.svc=sel.value;render()});
+const chipset=(wrap,items,onTap)=>items.forEach((h,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.innerHTML=h;
+  b.addEventListener('click',()=>{onTap(i);render()});wrap.appendChild(b)});
+chipset($('#extras'),X.map(x=>`${x.n}<span class="x">${x.p?'+'+fmt(x.p):'· '+x.lab}</span>`),i=>{const id=X[i].id;st.ex.has(id)?st.ex.delete(id):st.ex.add(id)});
+chipset($('#days'),DAYS.map(d=>d[0]),i=>st.day=i);
+chipset($('#slots'),SLOTS.map(s=>s[0]),i=>st.slot=i);
+$('#nm').addEventListener('input',e=>{st.name=e.target.value.trim();render()});
+const amt=odometer($('#amt'),{stagger:.04});
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];
+function render(){
+  const s=S.find(x=>x.id===st.svc);sel.value=s.id;
+  $$('.item').forEach(b=>b.classList.toggle('sel',b.dataset.s===s.id));
+  $$('#extras .chip').forEach((b,i)=>b.setAttribute('aria-pressed',st.ex.has(X[i].id)));
+  $$('#days .chip').forEach((b,i)=>b.setAttribute('aria-pressed',i===st.day));
+  $$('#slots .chip').forEach((b,i)=>b.setAttribute('aria-pressed',i===st.slot));
+  const ex=X.filter(x=>st.ex.has(x.id)),total=s.p+ex.reduce((a,x)=>a+x.p,0),from=!!(s.from||st.ex.has('dis'));
+  amt(fmt(total));$('#from').classList.toggle('on',from);$('#amtLive').textContent='Valor estimado: '+(from?'desde ':'')+fmt(total);
+  $('#dur').textContent=s.d?'Duración aproximada: '+s.d:'Duración: Diana te la confirma';
+  const dep=$('#dep');dep.classList.toggle('must',!!s.dep);
+  dep.textContent=s.dep?'Para este servicio separamos tu hora con un abono de $20.000.':'Algunos servicios se separan con un abono de $20.000.';
+  let m='Hola Diana'+(st.name?`, soy ${st.name}`:'')+'. ';
+  m+=`Me gustaría reservar ${s.m}`+(ex.length?` con ${list(ex.map(x=>x.m))}`:'')+'. ';
+  m+=`¿Tendrías espacio ${DAYS[st.day][1]} ${SLOTS[st.slot][1]}?`;
+  if(st.ex.has('dis'))m+=' Te envío la foto del diseño.';
+  $('#pv').textContent=m;$('#send').href=wa(m);
+}
+render();
+
+/* ---------- TRABAJOS: gotas de laca en un carrete con inercia ----------
+   Cada foto va completa dentro de una forma orgánica (superelipse con
+   ruido) que tiembla más cuanto más rápido arrastras. */
+const G=[
+ ['unas-nude-brillo','Nude con destellos',900/1540,'#e2cfc8','Cuatro fotos de uñas nude lechoso con destellos plateados en la punta'],
+ ['unas-ciruela','Ciruela',1274/1545,'#5e1f4a','Uñas cortas en tono ciruela con brillo espejo'],
+ ['unas-vino','Vino y cereza',902/1600,'#5c1020','Seis fotos de uñas cortas en tonos vino y rojo cereza con brillo'],
+ ['unas-limon','Limón pastel',1290/1578,'#e2d36a','Uñas en amarillo limón pastel con brillo'],
+ ['unas-rosa-vino','Rosa y vino',900/1600,'#e8bcc4','Uñas rosa con destellos combinadas con una uña en vino'],
+ ['unas-chocolate','Chocolate y nude',900/1600,'#5b3d33','Uñas en chocolate combinadas con nude y destellos']
+];
+const rt=$('#rtrack'),reel=$('#reel');let moved=0;
+const NS='http://www.w3.org/2000/svg',cdefs=document.createElementNS(NS,'svg');
+cdefs.setAttribute('width','0');cdefs.setAttribute('height','0');cdefs.setAttribute('aria-hidden','true');cdefs.style.position='absolute';
+const cps=G.map((g,i)=>{const c=document.createElementNS(NS,'clipPath');c.id='rc'+i;c.setAttribute('clipPathUnits','objectBoundingBox');
+  const pth=document.createElementNS(NS,'path');c.appendChild(pth);cdefs.appendChild(c);return pth});
+document.body.appendChild(cdefs);
+G.forEach((g,i)=>{const f=document.createElement('figure');f.className='rit'+(g[2]>.7?' wide':'');
+  f.innerHTML=`<button type="button" style="--ar:${g[2].toFixed(4)};clip-path:url(#rc${i});-webkit-clip-path:url(#rc${i})" aria-label="Ver en grande: ${g[4]}"><img src="imagenes/${g[0]}.webp" alt="${g[4]}" loading="lazy" draggable="false" width="900" height="${Math.round(900/g[2])}"></button><figcaption><i style="--c:${g[3]}"></i><span>${g[1]}</span></figcaption>`;
+  f.querySelector('button').addEventListener('click',e=>{if(moved>6){e.preventDefault();return}openLb(i)});rt.appendChild(f)});
+const rits=$$('.rit'),rimgs=$$('.rit img'),rBar=$('#rBar');
+// pétalo del monograma: dos esquinas curvas en diagonal y dos rectas, alternadas
+function gota(i,t,amp){const ar=G[i][2],R=.42,rx=R,ry=R*ar,fl=i%2,sd=i*1.7,raw=[],H=Math.PI/2;
+  const C=[[0,0,rx,ry,2*H],[1,0,-rx,ry,3*H],[1,1,-rx,-ry,0],[0,1,rx,-ry,H]];
+  C.forEach(([x,y,ox,oy,a0],k)=>{
+    if((k%2)===fl){const cx=x+ox,cy=y+oy;for(let j=0;j<=8;j++){const a=a0+j/8*H;raw.push([cx+Math.cos(a)*rx,cy+Math.sin(a)*ry])}}
+    else{const ex=x?-1:1,ey=y?-1:1,v=[x,y+ey*.04],h=[x+ex*.04,y];(k%2?[h,[x,y],v]:[v,[x,y],h]).forEach(p=>raw.push(p))}});
+  const pts=[];raw.forEach((p,k)=>{pts.push(p);const q=raw[(k+1)%raw.length];if(Math.hypot(q[0]-p[0],q[1]-p[1])>.25)for(let j=1;j<4;j++)pts.push([p[0]+(q[0]-p[0])*j/4,p[1]+(q[1]-p[1])*j/4])});
+  return smooth(pts.map(([x,y])=>{const a=Math.atan2(y-.5,x-.5),k=1-amp*(.5+.5*Math.sin(3*a+t*1.3+sd))-amp*.6*(.5+.5*Math.sin(5*a-t*.9+sd*2));return[.5+(x-.5)*k,.5+(y-.5)*k]}),4)}
+let rx=0,rtx=0,rmax=0,dragging=false,sx=0,sstart=0,vx=0,lastX=0,lastT=0,rOn=false,rRun=false,wob=0;
+const rLimits=()=>{rmax=Math.max(0,rt.scrollWidth-reel.clientWidth)};
+function rLoop(now){
+  rx=lerp(rx,rtx,RM?1:.09);const v=rtx-rx;
+  rt.style.transform=`translate3d(${(-rx).toFixed(1)}px,0,0)`;
+  wob=lerp(wob,Math.min(Math.abs(v)/900,.07),.12);
+  const t=now/1000,cw=innerWidth/2;
+  cps.forEach((pth,i)=>pth.setAttribute('d',gota(i,RM?0:t,.014+wob)));
+  rits.forEach((f,i)=>{const b=f.getBoundingClientRect();rimgs[i].style.setProperty('--px',(-(b.left+b.width/2-cw)/cw*10).toFixed(1)+'px')});
+  const w=Math.min(1,reel.clientWidth/rt.scrollWidth);rBar.style.setProperty('--w',(w*100).toFixed(2)+'%');rBar.style.setProperty('--x',(rmax?clamp(rx/rmax,0,1)*(1-w)/w*100:0).toFixed(2)+'%');
+  if((rOn&&!RM)||Math.abs(v)>.3||dragging)requestAnimationFrame(rLoop);else rRun=false;
+}
+const kick=()=>{if(!rRun){rRun=true;requestAnimationFrame(rLoop)}};
+new IntersectionObserver(es=>{rOn=es[0].isIntersecting;if(rOn)kick()}).observe(reel);
+const setT=t=>{rtx=clamp(t,dragging?-120:0,dragging?rmax+120:rmax);kick()};
+reel.addEventListener('pointerdown',e=>{if(e.button)return;rLimits();dragging=true;moved=0;sx=e.clientX;sstart=rtx;lastX=e.clientX;lastT=performance.now();vx=0;reel.classList.add('drag');kick()});
+addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));
+  const now=performance.now();vx=(e.clientX-lastX)/Math.max(1,now-lastT);lastX=e.clientX;lastT=now;setT(sstart-dx*1.15)},{passive:true});
+const endDrag=()=>{if(!dragging)return;dragging=false;reel.classList.remove('drag');setT(rtx-vx*420)};
+addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
+reel.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();rLimits();setT(rtx+e.deltaX)}},{passive:false});
+const stepW=()=>($('.rit').offsetWidth+30)*2;
+$('#rPrev').addEventListener('click',()=>{rLimits();setT(rtx-stepW())});
+$('#rNext').addEventListener('click',()=>{rLimits();setT(rtx+stepW())});
+reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();rLimits();setT(rtx+stepW()/2)}if(e.key==='ArrowLeft'){e.preventDefault();rLimits();setT(rtx-stepW()/2)}});
+addEventListener('resize',()=>{rLimits();setT(rtx)});
+rLimits();cps.forEach((pth,i)=>pth.setAttribute('d',gota(i,0,.014)));kick();
+const lbx=$('#lbx'),lbi=$('#lbimg');let li=0;
+function setLb(i){li=(i+G.length)%G.length;lbi.style.opacity=0;const g=G[li];const im=new Image();
+  im.onload=()=>{lbi.src=im.src;lbi.alt=g[4];lbi.style.opacity=1};im.src=`imagenes/${g[0]}.webp`;$('#lbcnt').textContent=`${li+1} / ${G.length}`}
+function openLb(i){setLb(i);lbx.showModal()}
+lbx.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a==='close'||e.target===lbx)lbx.close();else if(a==='prev')setLb(li-1);else if(a==='next')setLb(li+1)});
+lbx.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')setLb(li-1);if(e.key==='ArrowRight')setLb(li+1)});
+let tsx=null;lbx.addEventListener('touchstart',e=>tsx=e.touches[0].clientX,{passive:true});
+lbx.addEventListener('touchend',e=>{if(tsx===null)return;const d=e.changedTouches[0].clientX-tsx;if(Math.abs(d)>50)setLb(li+(d<0?1:-1));tsx=null});
+
+/* ---------- BONO: sobre lacrado ---------- */
+const gcard=$('#gcard'),gval=odometer($('#gval'),{stagger:.05}),gfor=$('#gfor'),gsend=$('#gsend'),env=$('#env'),gseal=$('#seal');let gv=85000,gn='',opened=false;
+function gRender(){gval(fmt(gv));$('#gval').parentElement.setAttribute('aria-label',fmt(gv));
+  gfor.textContent=gn?'Para '+gn:'';gfor.classList.toggle('on',!!gn);
+  gsend.href=wa(`Hola Diana, quiero un bono de regalo de ${fmt(gv)}${gn?' para '+gn:''}.`)}
+gRender();
+const shine=()=>{gcard.style.setProperty('--sx','4%');setTimeout(()=>gcard.style.setProperty('--sx','90%'),1300)};
+function openEnv(){if(opened)return;opened=true;
+  if(RM){env.classList.add('open');return}
+  const t0=performance.now();
+  (function f(now){const k=Math.min(1,(now-t0)/650);gseal.style.setProperty('--hold',(1-k).toFixed(3));
+    if(k<1)requestAnimationFrame(f);else{env.classList.add('open');setTimeout(shine,1100)}})(t0)}
+gseal.addEventListener('click',openEnv);
+$$('#vals button').forEach(b=>b.addEventListener('click',()=>{$$('#vals button').forEach(x=>x.setAttribute('aria-pressed',x===b));gv=+b.dataset.v;gRender();if(opened)shine();else openEnv()}));
+$('#gname').addEventListener('input',e=>{gn=e.target.value.trim().replace(/\s+/g,' ');gRender();openEnv()});
+
+/* ---------- VISÍTANOS: reloj de la agenda en hora de Colombia ---------- */
+(function(){
+  const tg=$('#ticks'),hand=$('#hand'),dial=$('#dial'),live=$('#live');
+  let html='';
+  for(let i=0;i<96;i++){const h=i/4,a=(h/24*360-90)*Math.PI/180,r2=i%4?179:188,c=Math.cos(a),sn=Math.sin(a);
+    html+=`<line class="tk${h>=8&&h<19?' op':''}" x1="${(200+c*170).toFixed(1)}" y1="${(200+sn*170).toFixed(1)}" x2="${(200+c*r2).toFixed(1)}" y2="${(200+sn*r2).toFixed(1)}" style="transition-delay:${(i*9)}ms"/>`}
+  [[8,'8 a.m.'],[12,'12 m.'],[19,'7 p.m.']].forEach(([h,t])=>{const a=(h/24*360-90)*Math.PI/180;
+    html+=`<text class="lbl" x="${(200+Math.cos(a)*150).toFixed(1)}" y="${(200+Math.sin(a)*150+4).toFixed(1)}" text-anchor="middle">${t}</text>`});
+  tg.innerHTML=html;
+  let ang=0;
+  function now(){
+    try{
+      const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/Bogota',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+      const g=k=>f.find(p=>p.type===k).value;const wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday'));const h=(+g('hour')%24)+(+g('minute'))/60;
+      let b='Cerrado',t;
+      if(wd>=1&&wd<=6&&h>=8&&h<19){b='Abierto';t='hasta las 7:00 p.m.'}
+      else if(wd>=1&&wd<=6&&h<8)t='abrimos hoy a las 8:00 a.m.';
+      else if(wd===6||wd===0)t='abrimos el lunes a las 8:00 a.m.';
+      else t='abrimos mañana a las 8:00 a.m.';
+      live.querySelector('b').textContent=b;live.querySelector('span').textContent=t;
+      $$('#week li').forEach((l,k)=>l.classList.toggle('now',k===(wd+6)%7));
+      ang=h/24*360;if(dial.classList.contains('in'))hand.style.transform=`rotate(${ang.toFixed(2)}deg)`;
+    }catch(e){live.querySelector('b').textContent='Lun a sáb';live.querySelector('span').textContent='8:00 a.m. a 7:00 p.m.'}
+    setTimeout(now,60000);
+  }
+  now();
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){dial.classList.add('in');hand.style.transform=`rotate(${ang.toFixed(2)}deg)`;o.disconnect()}},{threshold:.4}).observe(dial);
+})();
+
+// medir los dígitos otra vez cuando Marcellus ya cargó
+if(document.fonts)document.fonts.ready.then(()=>{$$('.odo').forEach(e=>e._w=null);render();gRender()});
+
+/* ---------- menú: sección activa ---------- */
+const navLinks=$$('.nav ul a');
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.classList.toggle('cur-sec',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['ritual','carta','trabajos','higiene','bonos','ubicacion'].forEach(id=>so.observe(document.getElementById(id)));
+
+/* ---------- botón flotante ---------- */
+const fab=$('#fab'),hideOn=new Set();
+const fo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?hideOn.add(e.target):hideOn.delete(e.target));fab.classList.toggle('hide',hideOn.size>0)});
+[$('#reserva'),$('.foot'),$('.hero'),$('#gsend')].forEach(el=>fo.observe(el));
+})();
+</script>
+</body>
+</html>
