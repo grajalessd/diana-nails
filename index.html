@@ -53,6 +53,7 @@ button{font:inherit;color:inherit}
 .kick{display:block;font:400 12px/1.4 Mulish,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--champd);margin-bottom:24px}
 .dark .kick{color:var(--champ)}
 .c2{color:var(--champd)}
+.nude .c2,.nude .kick{color:#6b5139}
 .dark .c2,.hero .c2,.ritual .c2{color:var(--champ)}
 .lead{font-size:clamp(17px,1.45vw,20px);max-width:31em}
 .skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--champ);color:var(--ink);padding:10px 16px;text-decoration:none;font-weight:600}
@@ -223,7 +224,7 @@ select,input[type=text]{width:100%;min-height:52px;background:transparent;color:
 select{padding-right:40px;cursor:pointer}
 select option,select optgroup{background:var(--ink);color:var(--cream)}
 select:hover,input[type=text]:hover,select:focus,input[type=text]:focus{border-color:var(--champ);outline:none}
-input::placeholder{color:rgba(241,220,198,.38)}
+input::placeholder{color:rgba(241,220,198,.55)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 14px;border:1px solid var(--ld);background:transparent;cursor:pointer;font-size:14px;color:rgba(241,220,198,.86);transition:background-color .45s var(--e),color .45s,border-color .45s}
 .chip:hover{border-color:var(--champ)}
@@ -301,14 +302,15 @@ input::placeholder{color:rgba(241,220,198,.38)}
 .ctl svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.2}
 
 /* ---------- HIGIENE: la bolsa se sella con el scroll ---------- */
+.hyg{border-top:1px solid rgba(184,154,122,.28)}
 .hyg .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(48px,7vw,120px);align-items:center}
 .hyg .lead{margin-top:28px;color:rgba(241,220,198,.82)}
 .hyg figure{margin:46px 0 0;max-width:380px;aspect-ratio:4/5;overflow:hidden;position:relative}
 .hyg figure img{width:100%;height:120%;object-fit:cover;object-position:50% 25%;transform:translateY(var(--py,0px))}
 .pouch{position:relative;border:1px solid var(--champ);background:linear-gradient(180deg,rgba(241,220,198,.035),rgba(241,220,198,.01));padding:0 clamp(22px,3.6vw,50px) clamp(32px,4vw,50px)}
-.pouch .seal{height:58px;margin:0 calc(clamp(22px,3.6vw,50px)*-1) 30px;position:relative;border-bottom:1px dashed rgba(184,154,122,.7)}
-.pouch .seal::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(90deg,rgba(184,154,122,.32) 0 2px,transparent 2px 7px);transform:scaleX(var(--seal,0));transform-origin:left}
-.pouch .seal span{position:absolute;left:clamp(22px,3.6vw,50px);top:62%;transform:translateY(-50%);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(241,220,198,.6)}
+.pouch .seam{height:58px;margin:0 calc(clamp(22px,3.6vw,50px)*-1) 30px;position:relative;border-bottom:1px dashed rgba(184,154,122,.7)}
+.pouch .seam::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(90deg,rgba(184,154,122,.32) 0 2px,transparent 2px 7px);transform:scaleX(var(--seal,0));transform-origin:left}
+.pouch .seam span{position:absolute;left:clamp(22px,3.6vw,50px);top:62%;transform:translateY(-50%);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(241,220,198,.6)}
 .indi{position:absolute;right:clamp(22px,3.6vw,50px);top:27px;display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(241,220,198,.55)}
 .indi i{width:56px;height:10px;background:repeating-linear-gradient(135deg,#C9B3A4 0 5px,#d9c6b9 5px 10px);filter:brightness(calc(1 - var(--ind,0)*.55)) sepia(calc(var(--ind,0)*.6))}
 .pouch h3{font-size:clamp(24px,2.4vw,31px)}
@@ -370,7 +372,7 @@ input::placeholder{color:rgba(241,220,198,.38)}
 .gift .who{margin-bottom:26px;max-width:380px}
 .gift .who label{display:block;font:400 11px Mulish,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--champd);margin-bottom:10px}
 .gift .who input{color:var(--ink);border-color:var(--ll)}
-.gift .who input::placeholder{color:rgba(22,20,19,.58)}
+.gift .who input::placeholder{color:rgba(22,20,19,.64)}
 .gift .who input:focus,.gift .who input:hover{border-color:var(--ink)}
 
 /* ---------- VISÍTANOS: el reloj de la agenda ----------
@@ -417,7 +419,7 @@ input::placeholder{color:rgba(241,220,198,.38)}
 .foot .soc{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 30px;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
 .foot .soc a{display:inline-block;padding:12px 0;text-decoration:none;opacity:.75;transition:opacity .3s,color .3s}
 .foot .soc a:hover{opacity:1;color:var(--champ)}
-.foot .by{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(241,220,198,.5)}
+.foot .by{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(241,220,198,.64)}
 
 .fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:50;width:58px;height:58px;border-radius:50%;background:var(--champ);color:var(--ink);display:grid;place-items:center;transition:transform .6s var(--eo),opacity .5s,background-color .4s}
 .fab:hover{background:var(--cream)}
@@ -504,9 +506,9 @@ input::placeholder{color:rgba(241,220,198,.38)}
   <a class="brand" href="#inicio" aria-label="Diana Niño Nail Suite, inicio"><img src="imagenes/logo-horizontal.png" alt="Diana Niño Nail Suite" width="881" height="225"></a>
   <nav aria-label="Secciones" class="push">
     <ul>
-      <li><a href="#ritual">La cita</a></li>
-      <li><a href="#carta">Precios</a></li>
       <li><a href="#trabajos">Trabajos</a></li>
+      <li><a href="#carta">Precios</a></li>
+      <li><a href="#ritual">La cita</a></li>
       <li><a href="#higiene">Higiene</a></li>
       <li><a href="#bonos">Bonos</a></li>
       <li><a href="#ubicacion">Visítanos</a></li>
@@ -546,79 +548,6 @@ input::placeholder{color:rgba(241,220,198,.38)}
     <div><b>Garantía de 5 días</b><span>Si el esmalte se levanta o se desprende, lo revisamos contigo sin costo.</span></div>
     <div><b>Esterilizado en autoclave</b><span>Tu instrumental llega sellado y se abre frente a ti.</span></div>
     <div><b>Fórmulas sin TPO</b><span>Esmaltes y acrílicos Organic, más amables con tu uña natural.</span></div>
-  </div>
-</section>
-
-<!-- PAUSA: gota de laca + Diana -->
-<section class="ritual" id="ritual" aria-labelledby="h-rit">
-  <div class="pin">
-    <div class="p-head">
-      <h2 id="h-rit" class="split">Tu cita, <span class="c2">tu pausa.</span></h2>
-      <p class="lead">Un estudio climatizado y Diana dedicada solo a ti.</p>
-    </div>
-    <div class="p-vis" aria-hidden="true">
-      <svg class="drop" id="drop" viewBox="0 0 100 100">
-        <defs>
-          <radialGradient id="dg" cx="36%" cy="30%" r="78%"><stop offset="0" id="dg0"/><stop offset=".55" id="dg1"/><stop offset="1" id="dg2"/></radialGradient>
-        </defs>
-        <path id="dropP" fill="url(#dg)"/>
-      </svg>
-      <svg class="sketch" id="sketch" viewBox="0 0 60 60">
-        <g><path pathLength="1" d="M20 6h20c0 14-4 22-10 23c-6-1-10-9-10-23zM21 14h18M30 29v21M21 52h18"/></g>
-        <g><path pathLength="1" d="M10 50C10 26 26 10 52 8C50 34 34 50 10 50zM10 50L40 20M22 38l-1-9M30 30l-1-10M22 38l9 1M30 30l10 1"/></g>
-        <g><path pathLength="1" d="M25 4h10v15H25zM21 19h18c4 0 7 3 7 7v22c0 4-3 8-7 8H21c-4 0-7-4-7-8V26c0-4 3-7 7-7zM19 30v12"/></g>
-        <g><path pathLength="1" d="M25 12h10v7H25zM30 12V6M26 6h8M15 19h30v35H15zM21 26v20M49 10l7-4M49 15h8M49 20l7 4"/></g>
-      </svg>
-      <img class="diana" id="diana" src="imagenes/diana-pausa.webp" alt="" loading="lazy" width="1032" height="1323">
-    </div>
-    <ol class="moms" id="moms">
-      <li class="on"><span class="when">Al llegar</span><h3>Una bebida de cortesía</h3><div class="bd"><p><span>Te recibimos con algo de tomar mientras eliges tu tono.</span></p></div></li>
-      <li><span class="when">Antes del color</span><h3>Exfoliación y masaje</h3><div class="bd"><p><span>Con productos naturales e hipoalergénicos, incluidos en cada servicio.</span></p></div></li>
-      <li><span class="when">El esmaltado</span><h3>Fórmulas sin TPO</h3><div class="bd"><p><span>Esmaltes y acrílicos Organic, más nobles con tu uña natural.</span></p></div></li>
-      <li><span class="when">Al despedirte</span><h3>Aromas que permanecen</h3><div class="bd"><p><span>Tree Hut, Bath &amp; Body Works y el perfume para manos de Sol de Janeiro.</span></p></div></li>
-    </ol>
-    <div class="r-prog" aria-hidden="true">
-      <span>Al llegar</span><span>Antes del color</span><span>El esmaltado</span><span>Al despedirte</span>
-      <div class="rail"><i></i></div>
-    </div>
-  </div>
-</section>
-
-<!-- CARTA + RESERVA -->
-<section class="band porc book" id="carta" aria-labelledby="h-carta">
-  <div class="wrap">
-    <div class="head">
-      <div><h2 id="h-carta" class="split">Servicios <span class="c2">y precios</span></h2></div>
-      <p data-r style="--d:.1s">Toca un servicio y lo sumamos a tu reserva. El mensaje queda listo para Diana.</p>
-    </div>
-
-    <div class="menu" data-r>
-      <img class="mono" src="imagenes/monograma-oscuro.png" alt="" loading="lazy" width="386" height="356">
-      <h3>Nail Suite</h3>
-      <p class="hint">Toca un servicio para agregarlo a tu reserva</p>
-      <h4>Uñas</h4><ul data-group="unas"></ul>
-      <h4>Combinaciones</h4><div class="combos"><ul data-group="combos"></ul></div>
-      <h4>Spa y retiros</h4><ul data-group="spa"></ul>
-      <p class="note">El diseño se cotiza según su complejidad. Envíanos la foto de tu idea y te confirmamos el valor.</p>
-    </div>
-
-    <form class="slip" id="reserva" data-r style="--d:.12s" onsubmit="return false" aria-labelledby="h-res">
-      <h3 id="h-res">Tu reserva</h3>
-      <p class="sub">Elige con calma. Diana te confirma el espacio por WhatsApp.</p>
-      <div class="fld"><label for="svc">Servicio</label><div class="sel-w"><select id="svc"></select></div></div>
-      <div class="fld"><span class="lb" id="lb-ext">Complementos</span><div class="chips" id="extras" role="group" aria-labelledby="lb-ext"></div></div>
-      <div class="fld"><span class="lb" id="lb-day">Día</span><div class="chips days" id="days" role="group" aria-labelledby="lb-day"></div></div>
-      <div class="fld"><span class="lb" id="lb-slot">Franja horaria</span><div class="chips slots" id="slots" role="group" aria-labelledby="lb-slot"></div></div>
-      <div class="fld"><label for="nm">Tu nombre</label><input type="text" id="nm" autocomplete="given-name" placeholder="¿Cómo te llamas?"></div>
-      <div class="total">
-        <div><span class="lb">Valor estimado</span><p class="dur" id="dur"></p></div>
-        <p class="amt"><em id="from">desde</em><span class="odo" id="amt"></span></p>
-      </div>
-      <p class="sr" aria-live="polite" id="amtLive"></p>
-      <p class="dep" id="dep"></p>
-      <p class="pv"><b>Mensaje para Diana</b><span id="pv"></span></p>
-      <a class="btn gold" id="send" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg><span>Enviar por WhatsApp</span></a>
-    </form>
   </div>
 </section>
 
@@ -663,6 +592,79 @@ input::placeholder{color:rgba(241,220,198,.38)}
   </div>
 </section>
 
+<!-- CARTA + RESERVA -->
+<section class="band porc book" id="carta" aria-labelledby="h-carta">
+  <div class="wrap">
+    <div class="head">
+      <div><h2 id="h-carta" class="split">Servicios <span class="c2">y precios</span></h2></div>
+      <p data-r style="--d:.1s">Toca un servicio y lo sumamos a tu reserva. El mensaje queda listo para Diana.</p>
+    </div>
+
+    <div class="menu" data-r>
+      <img class="mono" src="imagenes/monograma-oscuro.png" alt="" loading="lazy" width="386" height="356">
+      <h3>Nail Suite</h3>
+      <p class="hint">Toca un servicio para agregarlo a tu reserva</p>
+      <h4>Uñas</h4><ul data-group="unas"></ul>
+      <h4>Combinaciones</h4><div class="combos"><ul data-group="combos"></ul></div>
+      <h4>Spa y retiros</h4><ul data-group="spa"></ul>
+      <p class="note">El diseño se cotiza según su complejidad. Envíanos la foto de tu idea y te confirmamos el valor.</p>
+    </div>
+
+    <form class="slip" id="reserva" data-r style="--d:.12s" onsubmit="return false" aria-labelledby="h-res">
+      <h3 id="h-res">Tu reserva</h3>
+      <p class="sub">Elige con calma. Diana te confirma el espacio por WhatsApp.</p>
+      <div class="fld"><label for="svc">Servicio</label><div class="sel-w"><select id="svc"></select></div></div>
+      <div class="fld"><span class="lb" id="lb-ext">Complementos</span><div class="chips" id="extras" role="group" aria-labelledby="lb-ext"></div></div>
+      <div class="fld"><span class="lb" id="lb-day">Día</span><div class="chips days" id="days" role="group" aria-labelledby="lb-day"></div></div>
+      <div class="fld"><span class="lb" id="lb-slot">Franja horaria</span><div class="chips slots" id="slots" role="group" aria-labelledby="lb-slot"></div></div>
+      <div class="fld"><label for="nm">Tu nombre</label><input type="text" id="nm" autocomplete="given-name" placeholder="¿Cómo te llamas?"></div>
+      <div class="total">
+        <div><span class="lb">Valor estimado</span><p class="dur" id="dur"></p></div>
+        <p class="amt"><em id="from">desde</em><span class="odo" id="amt"></span></p>
+      </div>
+      <p class="sr" aria-live="polite" id="amtLive"></p>
+      <p class="dep" id="dep"></p>
+      <p class="pv"><b>Mensaje para Diana</b><span id="pv"></span></p>
+      <a class="btn gold" id="send" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg><span>Enviar por WhatsApp</span></a>
+    </form>
+  </div>
+</section>
+
+<!-- PAUSA: gota de laca + Diana -->
+<section class="ritual" id="ritual" aria-labelledby="h-rit">
+  <div class="pin">
+    <div class="p-head">
+      <h2 id="h-rit" class="split">Tu cita, <span class="c2">tu pausa.</span></h2>
+      <p class="lead">Un estudio climatizado y Diana dedicada solo a ti.</p>
+    </div>
+    <div class="p-vis" aria-hidden="true">
+      <svg class="drop" id="drop" viewBox="0 0 100 100">
+        <defs>
+          <radialGradient id="dg" cx="36%" cy="30%" r="78%"><stop offset="0" id="dg0"/><stop offset=".55" id="dg1"/><stop offset="1" id="dg2"/></radialGradient>
+        </defs>
+        <path id="dropP" fill="url(#dg)"/>
+      </svg>
+      <svg class="sketch" id="sketch" viewBox="0 0 60 60">
+        <g><path pathLength="1" d="M20 6h20c0 14-4 22-10 23c-6-1-10-9-10-23zM21 14h18M30 29v21M21 52h18"/></g>
+        <g><path pathLength="1" d="M10 50C10 26 26 10 52 8C50 34 34 50 10 50zM10 50L40 20M22 38l-1-9M30 30l-1-10M22 38l9 1M30 30l10 1"/></g>
+        <g><path pathLength="1" d="M25 4h10v15H25zM21 19h18c4 0 7 3 7 7v22c0 4-3 8-7 8H21c-4 0-7-4-7-8V26c0-4 3-7 7-7zM19 30v12"/></g>
+        <g><path pathLength="1" d="M25 12h10v7H25zM30 12V6M26 6h8M15 19h30v35H15zM21 26v20M49 10l7-4M49 15h8M49 20l7 4"/></g>
+      </svg>
+      <img class="diana" id="diana" src="imagenes/diana-pausa.webp" alt="" loading="lazy" width="1032" height="1323">
+    </div>
+    <ol class="moms" id="moms">
+      <li class="on"><span class="when">Al llegar</span><h3>Una bebida de cortesía</h3><div class="bd"><p><span>Te recibimos con algo de tomar mientras eliges tu tono.</span></p></div></li>
+      <li><span class="when">Antes del color</span><h3>Exfoliación y masaje</h3><div class="bd"><p><span>Con productos naturales e hipoalergénicos, incluidos en cada servicio.</span></p></div></li>
+      <li><span class="when">El esmaltado</span><h3>Fórmulas sin TPO</h3><div class="bd"><p><span>Esmaltes y acrílicos Organic, más nobles con tu uña natural.</span></p></div></li>
+      <li><span class="when">Al despedirte</span><h3>Aromas que permanecen</h3><div class="bd"><p><span>Tree Hut, Bath &amp; Body Works y el perfume para manos de Sol de Janeiro.</span></p></div></li>
+    </ol>
+    <div class="r-prog" aria-hidden="true">
+      <span>Al llegar</span><span>Antes del color</span><span>El esmaltado</span><span>Al despedirte</span>
+      <div class="rail"><i></i></div>
+    </div>
+  </div>
+</section>
+
 <!-- HIGIENE -->
 <section class="band dark hyg" id="higiene" aria-labelledby="h-hig">
   <div class="wrap">
@@ -673,7 +675,7 @@ input::placeholder{color:rgba(241,220,198,.38)}
       <figure data-r style="--d:.15s"><img id="hygImg" src="imagenes/diana.webp" alt="Diana en su mesa de trabajo, con guantes y sus pinceles" loading="lazy" width="1000" height="1471"></figure>
     </div>
     <div class="pouch" id="pouch">
-      <div class="seal"><span>Sellado para ti</span></div>
+      <div class="seam"><span>Sellado para ti</span></div>
       <div class="indi" aria-hidden="true">Indicador <i></i></div>
       <h3>Protocolo de esterilización</h3>
       <ul class="steps">
@@ -1092,7 +1094,7 @@ else new IntersectionObserver(es=>{dropOn=es[0].isIntersecting;if(dropOn&&!dRun)
 setMom(0);
 
 /* ---------- escenas manejadas por el scroll ---------- */
-const nav=$('#nav'),pouch=$('#pouch'),seal=$('#pouch .seal'),steps=$$('.pouch .steps li'),hygImg=$('#hygImg'),big=$('#bigline');
+const nav=$('#nav'),pouch=$('#pouch'),seal=$('#pouch .seam'),steps=$$('.pouch .steps li'),hygImg=$('#hygImg'),big=$('#bigline');
 let lastY=scrollY,ticking=false;
 big.innerHTML=big.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
 const bigW=[...big.children];
@@ -1291,7 +1293,7 @@ if(document.fonts)document.fonts.ready.then(()=>{$$('.odo').forEach(e=>e._w=null
 /* ---------- menú: sección activa ---------- */
 const navLinks=$$('.nav ul a');
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.classList.toggle('cur-sec',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['ritual','carta','trabajos','higiene','bonos','ubicacion'].forEach(id=>so.observe(document.getElementById(id)));
+['trabajos','carta','ritual','higiene','bonos','ubicacion'].forEach(id=>so.observe(document.getElementById(id)));
 
 /* ---------- botón flotante ---------- */
 const fab=$('#fab'),hideOn=new Set();
