@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Diana Niño Nail Suite | Uñas en La Dorada, Caldas</title>
-<meta name="description" content="Diana Niño Nail Suite | Uñas en Los Alpes, La Dorada (Caldas). Semipermanente, acrílicas, press on y spa de manos en un estudio privado, con instrumental esterilizado y garantía de 5 días.">
+<meta name="description" content="Diana Niño Nail Suite | Uñas en Los Alpes, La Dorada (Caldas). Semipermanente, acrílicas, press on, pedicure y spa de manos en un estudio privado, con instrumental esterilizado y garantía de 5 días.">
 <meta name="theme-color" content="#161413">
 <link rel="canonical" href="https://grajalessd.github.io/diana-nails/">
 <meta property="og:type" content="website">
@@ -344,6 +344,7 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8}
 .amt{font:400 clamp(34px,3.4vw,46px)/1 Marcellus,serif;color:var(--cream);white-space:nowrap;display:flex;align-items:baseline;gap:8px}
 .amt em{font:300 15px Mulish,sans-serif;font-style:normal;color:var(--champ);opacity:0;transform:translateX(6px);transition:opacity .5s,transform .5s var(--eo)}
 .amt em.on{opacity:1;transform:none}
+.total.ask .amt{font-size:clamp(24px,2.2vw,30px)}
 .dep{margin-top:18px;font-size:14px;color:rgba(241,220,198,.72);display:flex;gap:12px;align-items:flex-start}
 .dep::before{content:"";flex:none;width:7px;height:7px;margin-top:.55em;border:1px solid var(--champ);transform:rotate(45deg);transition:background-color .3s}
 .dep.must::before{background:var(--champ)}
@@ -657,7 +658,7 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8}
   <div class="top">
     <div>
       <h1 id="h1" class="split"><span class="l">La belleza está</span><span class="l c2">en los detalles.</span></h1>
-      <p class="sub fx" style="--d:.55s">Uñas hechas a mano en un estudio privado de Los Alpes. Semipermanente, acrílicas, press on y spa de manos, con Diana dedicada a ti de principio a fin.</p>
+      <p class="sub fx" style="--d:.55s">Uñas hechas a mano en un estudio privado de Los Alpes. Semipermanente, acrílicas, press on, pedicure y spa, con Diana dedicada a ti de principio a fin.</p>
       <div class="ctas fx" style="--d:.7s">
         <a class="btn gold mag" href="#reserva"><span>Reservar mi cita</span></a>
         <a class="btn line mag" href="#carta"><span>Servicios y precios</span></a>
@@ -736,6 +737,7 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8}
       <h3>Nail Suite</h3>
       <p class="hint">Toca un servicio para agregarlo a tu reserva</p>
       <h4>Uñas</h4><ul data-group="unas"></ul>
+      <h4>Pies</h4><ul data-group="pies"></ul>
       <h4>Combinaciones</h4><div class="combos"><ul data-group="combos"></ul></div>
       <h4>Spa y retiros</h4><ul data-group="spa"></ul>
       <p class="note">El diseño se cotiza según su complejidad. Envíanos la foto de tu idea y te confirmamos el valor.</p>
@@ -927,6 +929,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE=matchMedia('(pointer:fine)').matches;
 const WA='https://wa.me/573105454198?text=', wa=t=>WA+encodeURIComponent(t);
 const fmt=n=>'$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const pr=s=>s.np?'<em class="np">A consultar</em>':(s.from?'<em>desde</em>':'')+fmt(s.p);
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t;
 $$('.wa-gen').forEach(a=>a.href=wa('Hola Diana, vi tu página y me gustaría reservar una cita.'));
 
@@ -940,7 +943,7 @@ function odometer(el,opts={}){
       mask=m;
       el.innerHTML=[...str].map(c=>/\d/.test(c)
         ?`<span class="col"><span class="strip">${'0123456789'.split('').map(d=>`<span>${d}</span>`).join('')}</span></span>`
-        :`<span class="ch">${c}</span>`).join('');
+        :`<span class="ch">${c===' '?'&nbsp;':c}</span>`).join('');
       void el.offsetWidth;
     }
     if(!el._w){const t=document.createElement('span');t.style.cssText='position:absolute;visibility:hidden;white-space:nowrap';el.appendChild(t);el._w=[...'0123456789'].map(d=>{t.textContent=d;return t.getBoundingClientRect().width});t.remove();if(!el._w[0])el._w=null}
@@ -1264,6 +1267,8 @@ const S=[
  {id:'acr',g:'unas',n:'Acrílicas híbridas',m:'acrílicas híbridas',p:130000,from:1,d:'2 h 30',dep:1},
  {id:'press',g:'unas',n:'Press on',m:'press on',p:95000,dep:1},
  {id:'trad',g:'unas',n:'Manicure tradicional',m:'manicure tradicional',p:30000},
+ {id:'pedt',g:'pies',n:'Pedicure tradicional',m:'pedicure tradicional',p:0,np:1},
+ {id:'peds',g:'pies',n:'Pedicure en semipermanente',m:'pedicure en semipermanente',p:0,np:1},
  {id:'c1',g:'combos',n:'Semipermanente con base Rubber',m:'semipermanente con base Rubber',p:85000},
  {id:'c2',g:'combos',n:'Press on con semipermanente',m:'press on con semipermanente',p:95000,dep:1},
  {id:'spa',g:'spa',n:'Spa de manos o pies',m:'spa de manos o pies',p:27000},
@@ -1289,10 +1294,10 @@ const DAYS=(()=>{
 const SLOTS=[['Mañana','en la mañana'],['Mediodía','al mediodía'],['Tarde','en la tarde']];
 const st={svc:[],dis:false,day:-1,slot:-1,name:'',cd:''};
 const XS='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>';
-[['unas','Uñas'],['combos','Combinaciones'],['spa','Spa y retiros']].forEach(([g,l])=>{
+[['unas','Uñas'],['pies','Pies'],['combos','Combinaciones'],['spa','Spa y retiros']].forEach(([g,l])=>{
   const ul=$(`[data-group="${g}"]`);
   S.filter(s=>s.g===g).forEach(s=>{const li=document.createElement('li');
-    li.innerHTML=`<button type="button" class="item" data-s="${s.id}" aria-pressed="false"><span><span class="n">${s.n}</span>${s.d?`<small>Duración: ${s.d}</small>`:''}</span><span class="dots" aria-hidden="true"></span><span class="p">${s.from?'<em>desde</em>':''}${fmt(s.p)}</span><span class="add" aria-hidden="true"><svg class="pl" viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9"/></svg><svg class="ck" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></button>`;
+    li.innerHTML=`<button type="button" class="item" data-s="${s.id}" aria-pressed="false"><span><span class="n">${s.n}</span>${s.d?`<small>Duración: ${s.d}</small>`:''}</span><span class="dots" aria-hidden="true"></span><span class="p">${pr(s)}</span><span class="add" aria-hidden="true"><svg class="pl" viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9"/></svg><svg class="ck" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></button>`;
     ul.appendChild(li)});
 });
 const toggleSvc=id=>{const i=st.svc.indexOf(id);i<0?st.svc.push(id):st.svc.splice(i,1);render()};
@@ -1321,7 +1326,7 @@ function renderPicks(){
   st.svc.forEach(id=>{let li=cur.get(id);cur.delete(id);
     if(li){clearTimeout(li._t);li.classList.remove('out');li.classList.add('in');picks.appendChild(li);return}
     const s=S.find(x=>x.id===id);li=document.createElement('li');li.className='pk';li.dataset.id=id;
-    li.innerHTML=`<div><div class="row"><span class="n">${s.n}</span><span class="p">${s.from?'<em>desde</em>':''}${fmt(s.p)}</span><button type="button" class="rm" aria-label="Quitar ${s.n}"><span>${XS}</span></button></div></div>`;
+    li.innerHTML=`<div><div class="row"><span class="n">${s.n}</span><span class="p">${pr(s)}</span><button type="button" class="rm" aria-label="Quitar ${s.n}"><span>${XS}</span></button></div></div>`;
     li.querySelector('.rm').addEventListener('click',()=>toggleSvc(id));
     picks.appendChild(li);requestAnimationFrame(()=>requestAnimationFrame(()=>li.classList.add('in')));
   });
@@ -1341,10 +1346,12 @@ function render(){
   $('[data-clr="svc"]').classList.toggle('on',n>1);
   $('[data-clr="day"]').classList.toggle('on',st.day>=0||!!st.cd);
   $('[data-clr="slot"]').classList.toggle('on',st.slot>=0);
-  const total=sv.reduce((a,x)=>a+x.p,0),from=!!(sv.some(x=>x.from)||st.dis);
-  amt(fmt(total));$('#from').classList.toggle('on',from&&n>0);$('#total').classList.toggle('zero',!n);
-  $('#amtLive').textContent=n?'Valor estimado: '+(from?'desde ':'')+fmt(total):'';
-  $('#dur').textContent=!n?'Elige al menos un servicio':n===1?(sv[0].d?'Duración aproximada: '+sv[0].d:'Diana te confirma la duración'):`${n} servicios · Diana te confirma la duración`;
+  const total=sv.reduce((a,x)=>a+x.p,0),np=sv.some(x=>x.np),npOnly=n>0&&sv.every(x=>x.np),from=!!(sv.some(x=>x.from)||st.dis||np),
+    tot=npOnly?'A consultar':fmt(total);
+  amt(tot);$('#total').classList.toggle('zero',!n);$('#total').classList.toggle('ask',npOnly);
+  $('#from').classList.toggle('on',from&&n>0&&!npOnly);
+  $('#amtLive').textContent=n?'Valor estimado: '+(from&&!npOnly?'desde ':'')+tot:'';
+  $('#dur').textContent=!n?'Elige al menos un servicio':np?'Diana te confirma el valor del pedicure':n===1?(sv[0].d?'Duración aproximada: '+sv[0].d:'Diana te confirma la duración'):`${n} servicios · Diana te confirma la duración`;
   const dep=$('#dep'),must=sv.some(x=>x.dep);dep.classList.toggle('must',must);
   dep.textContent=must?'Para este servicio separamos tu hora con un abono de $20.000.':'Algunos servicios se separan con un abono de $20.000.';
   let m='Hola Diana'+(st.name?`, soy ${st.name}`:'')+'. ';
@@ -1353,7 +1360,7 @@ function render(){
   m+=d&&h?`¿Tendrías espacio ${d} ${h}?`:d?`¿Tendrías espacio ${d}?`:h?`¿Tendrías espacio algún día ${h}?`:'¿Qué espacios tienes disponibles?';
   if(st.dis)m+=' Te envío la foto del diseño.';
   $('#pv').textContent=m;$('#send').href=wa(m);
-  rbc.textContent=n?`${n===1?sv[0].n:n+' servicios'} · ${from?'desde ':''}${fmt(total)}`:'';
+  rbc.textContent=!n?'':npOnly&&n===1?sv[0].n:`${n===1?sv[0].n:n+' servicios'} · ${from&&!npOnly?'desde ':''}${tot}`;
   if(window.__rbar)window.__rbar();
 }
 render();
