@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Diana Niño Nail Suite | Uñas en Los Alpes</title>
-<meta name="description" content="Diana Niño Nail Suite | Uñas en Los Alpes. Semipermanente, acrílicas, press on y spa de manos en un estudio privado, con instrumental esterilizado y garantía de 5 días.">
+<title>Diana Niño Nail Suite | Uñas en La Dorada, Caldas</title>
+<meta name="description" content="Diana Niño Nail Suite | Uñas en Los Alpes, La Dorada (Caldas). Semipermanente, acrílicas, press on y spa de manos en un estudio privado, con instrumental esterilizado y garantía de 5 días.">
 <meta name="theme-color" content="#161413">
 <meta property="og:title" content="Diana Niño Nail Suite">
 <meta property="og:description" content="La belleza está en los detalles. Uñas hechas a mano, con tiempo para ti.">
@@ -252,19 +252,34 @@ input::placeholder{color:rgba(241,220,198,.38)}
 .reel:focus-visible{outline:1px solid var(--champd);outline-offset:8px}
 .reel.drag{cursor:grabbing}
 .rtrack{display:flex;align-items:center;gap:clamp(18px,2.6vw,40px);padding:0 var(--pad);width:max-content;will-change:transform}
-/* gotas de laca: cada foto completa dentro de una forma orgánica que
-   tiembla con la velocidad del arrastre (Codrops, galerías "gooey") */
-.rit{flex:none;width:clamp(220px,21vw,320px);margin:0}
-.rit.wide{width:clamp(280px,29vw,440px)}
-.rit:nth-child(even){margin-top:clamp(50px,8vw,120px)}
-.rit button{display:block;width:100%;padding:0;border:0;background:var(--arena);cursor:inherit;aspect-ratio:var(--ar);position:relative;transition:transform .9s var(--eo)}
-.rit button::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 46% at 24% 4%,rgba(255,255,255,.34),rgba(255,255,255,0) 60%),radial-gradient(60% 30% at 86% 100%,rgba(255,255,255,.12),transparent 70%);mix-blend-mode:screen}
-.rit img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;transform:translateX(var(--px,0px)) scale(1.04)}
-.rit button:hover{transform:translateY(-6px)}
-.rit figcaption{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:13px;color:#4a403a}
-.rit figcaption i{width:14px;height:18px;flex:none;background:var(--c);border-radius:50% 50% 14% 14%/42% 42% 10% 10%;box-shadow:inset 2px 3px 3px -1px rgba(255,255,255,.5)}
-.rit figcaption span{font:400 19px Marcellus,serif;color:var(--ink)}
-.rit figcaption small{margin-left:auto;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--champd)}
+.rit{flex:none;width:clamp(230px,22vw,330px);margin:0}
+/* marco recto 4:5 con filete de 1 px, como pide el manual */
+.rit button{display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;background:var(--arena);cursor:inherit;position:relative;overflow:hidden}
+.rit button::after{content:"";position:absolute;inset:0;border:1px solid rgba(22,20,19,.14);pointer-events:none;transition:inset .6s var(--eo),border-color .6s var(--eo)}
+.rit button:hover::after,.rit button:focus-visible::after{inset:10px;border-color:rgba(250,247,244,.75)}
+.rit img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;transition:filter .6s var(--eo)}
+.rit button:hover img{filter:brightness(1.04)}
+.rit figcaption{display:flex;align-items:baseline;gap:14px;margin-top:16px;padding-top:12px;border-top:1px solid var(--ll)}
+.rit figcaption span{font:400 18px Marcellus,serif;color:var(--ink)}
+.ba{margin-top:clamp(80px,10vw,140px);padding:0 var(--pad)}
+.ba-t{font:400 clamp(28px,3.4vw,44px)/1.1 Marcellus,serif;color:var(--ink)}
+.ba-s{margin-top:12px;color:#4a403a}
+.ba-s{margin-top:12px;color:#4a403a}
+.ba-row{display:grid;grid-template-columns:repeat(2,minmax(0,380px));gap:clamp(20px,3vw,48px);margin-top:clamp(28px,3.5vw,48px)}
+.cmp-f{margin:0}
+.cmp{position:relative;overflow:hidden;background:var(--arena);border:1px solid rgba(22,20,19,.14)}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cmp-b{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp-h{position:absolute;top:0;bottom:0;left:var(--p);width:1px;background:#FAF7F4;pointer-events:none}
+.cmp-h::before,.cmp-h::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px}
+.cmp-h::before{border:1px solid #FAF7F4;background:rgba(22,20,19,.35);transform:rotate(45deg) scale(.86)}
+.cmp-h::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23FAF7F4' stroke-width='1.2'%3E%3Cpath d='M18 17l-5 5 5 5M26 17l5 5-5 5'/%3E%3C/svg%3E") center/44px no-repeat}
+.cmp-l,.cmp-r{position:absolute;top:14px;padding:8px 12px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#FAF7F4;background:rgba(22,20,19,.55);pointer-events:none}
+.cmp-l{left:14px}.cmp-r{right:14px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none;touch-action:pan-y}
+.cmp:has(input:focus-visible){outline:1px solid var(--champd);outline-offset:6px}
+.cmp-f figcaption{margin-top:16px;padding-top:12px;border-top:1px solid var(--ll);font:400 18px Marcellus,serif;color:var(--ink)}
+@media (max-width:700px){.ba-row{grid-template-columns:minmax(0,1fr)}}
 .rui{max-width:var(--max);margin:clamp(36px,4vw,56px) auto 0;padding:0 var(--pad);display:flex;align-items:center;gap:24px}
 .rui .bar{flex:1;height:1px;background:var(--ll);position:relative;overflow:hidden}
 .rui .bar i{position:absolute;left:0;top:0;height:1px;background:var(--ink);width:var(--w,20%);transform:translateX(var(--x,0))}
@@ -622,6 +637,30 @@ input::placeholder{color:rgba(241,220,198,.38)}
     <div class="bar" aria-hidden="true"><i id="rBar"></i></div>
     <button class="arr" type="button" id="rNext" aria-label="Más trabajos"><svg viewBox="0 0 18 18"><path d="M7 3l6 6-6 6"/></svg></button>
   </div>
+  <div class="wrap ba">
+    <h3 class="ba-t" data-r>Antes y después</h3>
+        <p class="ba-s" data-r style="--d:.08s">Desliza para ver el cambio.</p>
+    <div class="ba-row">
+      <figure class="cmp-f" data-r style="--d:.12s">
+        <div class="cmp" style="--p:50%;aspect-ratio:744/1280">
+          <img src="imagenes/trabajos/ba-1-despues.webp" alt="Después: uñas cuadradas en azul aqua con brillo" loading="lazy" width="744" height="1280">
+          <div class="cmp-b"><img src="imagenes/trabajos/ba-1-antes.webp" alt="Antes: uñas con francés baby boomer" loading="lazy" width="744" height="1280"></div>
+          <span class="cmp-l">Antes</span><span class="cmp-r">Después</span><i class="cmp-h" aria-hidden="true"></i>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después: del francés al azul aqua">
+        </div>
+        <figcaption>Del francés al azul aqua</figcaption>
+      </figure>
+      <figure class="cmp-f" data-r style="--d:.2s">
+        <div class="cmp" style="--p:50%;aspect-ratio:736/1280">
+          <img src="imagenes/trabajos/ba-2-despues.webp" alt="Después: cuatro fotos de uñas nude con destellos en la punta" loading="lazy" width="736" height="1280">
+          <div class="cmp-b"><img src="imagenes/trabajos/ba-2-antes.webp" alt="Antes: uñas almendradas en nude lechoso" loading="lazy" width="736" height="1280"></div>
+          <span class="cmp-l">Antes</span><span class="cmp-r">Después</span><i class="cmp-h" aria-hidden="true"></i>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después: nude con destellos en la punta">
+        </div>
+        <figcaption>Nude con destellos en la punta</figcaption>
+      </figure>
+    </div>
+  </div>
 </section>
 
 <!-- HIGIENE -->
@@ -685,10 +724,10 @@ input::placeholder{color:rgba(241,220,198,.38)}
 <section class="band dark loc" id="ubicacion" aria-labelledby="h-ubi">
   <div class="wrap">
     <div>
-      <h2 class="addr split" id="h-ubi">Carrera 5 #8-24<small>Los Alpes</small></h2>
+      <h2 class="addr split" id="h-ubi">Carrera 5 #8-24<small>Los Alpes · La Dorada, Caldas</small></h2>
       <div class="ctas" data-r style="--d:.1s">
-        <a class="btn gold mag" href="https://www.google.com/maps/search/?api=1&amp;query=Carrera+5+%238-24+Los+Alpes" target="_blank" rel="noopener"><span>Cómo llegar</span></a>
-        <a class="btn line mag" href="https://waze.com/ul?q=Carrera%205%20%238-24%20Los%20Alpes&amp;navigate=yes" target="_blank" rel="noopener"><span>Abrir en Waze</span></a>
+        <a class="btn gold mag" href="https://www.google.com/maps/search/?api=1&amp;query=Carrera+5+%238-24+Los+Alpes+La+Dorada+Caldas" target="_blank" rel="noopener"><span>Cómo llegar</span></a>
+        <a class="btn line mag" href="https://waze.com/ul?q=Carrera%205%20%238-24%20Los%20Alpes%20La%20Dorada%20Caldas&amp;navigate=yes" target="_blank" rel="noopener"><span>Abrir en Waze</span></a>
       </div>
       <ul class="reach" data-r style="--d:.15s">
         <li><span>WhatsApp</span><a class="wa-gen" href="#" target="_blank" rel="noopener">310 545 4198</a></li>
@@ -1143,49 +1182,37 @@ function render(){
 }
 render();
 
-/* ---------- TRABAJOS: gotas de laca en un carrete con inercia ----------
-   Cada foto va completa dentro de una forma orgánica (superelipse con
-   ruido) que tiembla más cuanto más rápido arrastras. */
+/* ---------- TRABAJOS: carrete con inercia ----------
+   Todas las fotos en el mismo marco recto 4:5, recortadas a su tamaño real. */
 const G=[
- ['unas-nude-brillo','Nude con destellos',900/1540,'#e2cfc8','Cuatro fotos de uñas nude lechoso con destellos plateados en la punta'],
- ['unas-ciruela','Ciruela',1274/1545,'#5e1f4a','Uñas cortas en tono ciruela con brillo espejo'],
- ['unas-vino','Vino y cereza',902/1600,'#5c1020','Seis fotos de uñas cortas en tonos vino y rojo cereza con brillo'],
- ['unas-limon','Limón pastel',1290/1578,'#e2d36a','Uñas en amarillo limón pastel con brillo'],
- ['unas-rosa-vino','Rosa y vino',900/1600,'#e8bcc4','Uñas rosa con destellos combinadas con una uña en vino'],
- ['unas-chocolate','Chocolate y nude',900/1600,'#5b3d33','Uñas en chocolate combinadas con nude y destellos']
+ ['t01','Nivelación en base rubber','Uñas nude rosado con base rubber y brillo'],
+ ['t02','Ciruela','Uñas cortas en tono ciruela con brillo espejo'],
+ ['t03','Baby boomer','Uña con degradado de rosa a blanco'],
+ ['t17','Semi con base rubber','Uñas nude con esmaltado semi y destellos sobre base rubber'],
+ ['t04','Limpieza y cutícula','Uñas después de la limpieza y el retiro de cutículas'],
+ ['t06','Chocolate y rosa','Mano con uñas en chocolate, nude y rosa con destellos'],
+ ['t08','Vino','Uñas en vino profundo con brillo'],
+ ['t10','Limón pastel','Uñas en amarillo limón pastel con brillo'],
+ ['t11','Blanco perla','Uña en blanco perla con brillo'],
+ ['t12','Rosa y vino','Uña rosa con destellos junto a una uña en vino'],
+ ['t13','Nude con destellos','Uñas nude con destellos en la punta'],
+ ['t14','Nude plata','Uña nude lechoso con destellos plateados en la punta'],
+ ['t15','Degradado pastel','Uñas con degradados en lila, azul y menta']
 ];
 const rt=$('#rtrack'),reel=$('#reel');let moved=0;
-const NS='http://www.w3.org/2000/svg',cdefs=document.createElementNS(NS,'svg');
-cdefs.setAttribute('width','0');cdefs.setAttribute('height','0');cdefs.setAttribute('aria-hidden','true');cdefs.style.position='absolute';
-const cps=G.map((g,i)=>{const c=document.createElementNS(NS,'clipPath');c.id='rc'+i;c.setAttribute('clipPathUnits','objectBoundingBox');
-  const pth=document.createElementNS(NS,'path');c.appendChild(pth);cdefs.appendChild(c);return pth});
-document.body.appendChild(cdefs);
-G.forEach((g,i)=>{const f=document.createElement('figure');f.className='rit'+(g[2]>.7?' wide':'');
-  f.innerHTML=`<button type="button" style="--ar:${g[2].toFixed(4)};clip-path:url(#rc${i});-webkit-clip-path:url(#rc${i})" aria-label="Ver en grande: ${g[4]}"><img src="imagenes/${g[0]}.webp" alt="${g[4]}" loading="lazy" draggable="false" width="900" height="${Math.round(900/g[2])}"></button><figcaption><i style="--c:${g[3]}"></i><span>${g[1]}</span></figcaption>`;
+G.forEach((g,i)=>{const f=document.createElement('figure');f.className='rit';
+  f.innerHTML=`<button type="button" aria-label="Ver en grande: ${g[2]}"><img src="imagenes/trabajos/${g[0]}.webp" alt="${g[2]}" loading="lazy" draggable="false" width="400" height="500"></button><figcaption><span>${g[1]}</span></figcaption>`;
   f.querySelector('button').addEventListener('click',e=>{if(moved>6){e.preventDefault();return}openLb(i)});rt.appendChild(f)});
-const rits=$$('.rit'),rimgs=$$('.rit img'),rBar=$('#rBar');
-// pétalo del monograma: dos esquinas curvas en diagonal y dos rectas, alternadas
-function gota(i,t,amp){const ar=G[i][2],R=.42,rx=R,ry=R*ar,fl=i%2,sd=i*1.7,raw=[],H=Math.PI/2;
-  const C=[[0,0,rx,ry,2*H],[1,0,-rx,ry,3*H],[1,1,-rx,-ry,0],[0,1,rx,-ry,H]];
-  C.forEach(([x,y,ox,oy,a0],k)=>{
-    if((k%2)===fl){const cx=x+ox,cy=y+oy;for(let j=0;j<=8;j++){const a=a0+j/8*H;raw.push([cx+Math.cos(a)*rx,cy+Math.sin(a)*ry])}}
-    else{const ex=x?-1:1,ey=y?-1:1,v=[x,y+ey*.04],h=[x+ex*.04,y];(k%2?[h,[x,y],v]:[v,[x,y],h]).forEach(p=>raw.push(p))}});
-  const pts=[];raw.forEach((p,k)=>{pts.push(p);const q=raw[(k+1)%raw.length];if(Math.hypot(q[0]-p[0],q[1]-p[1])>.25)for(let j=1;j<4;j++)pts.push([p[0]+(q[0]-p[0])*j/4,p[1]+(q[1]-p[1])*j/4])});
-  return smooth(pts.map(([x,y])=>{const a=Math.atan2(y-.5,x-.5),k=1-amp*(.5+.5*Math.sin(3*a+t*1.3+sd))-amp*.6*(.5+.5*Math.sin(5*a-t*.9+sd*2));return[.5+(x-.5)*k,.5+(y-.5)*k]}),4)}
-let rx=0,rtx=0,rmax=0,dragging=false,sx=0,sstart=0,vx=0,lastX=0,lastT=0,rOn=false,rRun=false,wob=0;
+const rBar=$('#rBar');
+let rx=0,rtx=0,rmax=0,dragging=false,sx=0,sstart=0,vx=0,lastX=0,lastT=0,rRun=false;
 const rLimits=()=>{rmax=Math.max(0,rt.scrollWidth-reel.clientWidth)};
-function rLoop(now){
+function rLoop(){
   rx=lerp(rx,rtx,RM?1:.09);const v=rtx-rx;
   rt.style.transform=`translate3d(${(-rx).toFixed(1)}px,0,0)`;
-  wob=lerp(wob,Math.min(Math.abs(v)/900,.07),.12);
-  const t=now/1000,cw=innerWidth/2;
-  cps.forEach((pth,i)=>pth.setAttribute('d',gota(i,RM?0:t,.014+wob)));
-  rits.forEach((f,i)=>{const b=f.getBoundingClientRect();rimgs[i].style.setProperty('--px',(-(b.left+b.width/2-cw)/cw*10).toFixed(1)+'px')});
   const w=Math.min(1,reel.clientWidth/rt.scrollWidth);rBar.style.setProperty('--w',(w*100).toFixed(2)+'%');rBar.style.setProperty('--x',(rmax?clamp(rx/rmax,0,1)*(1-w)/w*100:0).toFixed(2)+'%');
-  if((rOn&&!RM)||Math.abs(v)>.3||dragging)requestAnimationFrame(rLoop);else rRun=false;
+  if(Math.abs(v)>.3||dragging)requestAnimationFrame(rLoop);else rRun=false;
 }
 const kick=()=>{if(!rRun){rRun=true;requestAnimationFrame(rLoop)}};
-new IntersectionObserver(es=>{rOn=es[0].isIntersecting;if(rOn)kick()}).observe(reel);
 const setT=t=>{rtx=clamp(t,dragging?-120:0,dragging?rmax+120:rmax);kick()};
 reel.addEventListener('pointerdown',e=>{if(e.button)return;rLimits();dragging=true;moved=0;sx=e.clientX;sstart=rtx;lastX=e.clientX;lastT=performance.now();vx=0;reel.classList.add('drag');kick()});
 addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));
@@ -1198,10 +1225,15 @@ $('#rPrev').addEventListener('click',()=>{rLimits();setT(rtx-stepW())});
 $('#rNext').addEventListener('click',()=>{rLimits();setT(rtx+stepW())});
 reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();rLimits();setT(rtx+stepW()/2)}if(e.key==='ArrowLeft'){e.preventDefault();rLimits();setT(rtx-stepW()/2)}});
 addEventListener('resize',()=>{rLimits();setT(rtx)});
-rLimits();cps.forEach((pth,i)=>pth.setAttribute('d',gota(i,0,.014)));kick();
+rLimits();kick();
+$$('.cmp').forEach(c=>{const r=c.querySelector('input');let raf=0;
+  const set=v=>c.style.setProperty('--p',v+'%');
+  r.addEventListener('input',()=>{cancelAnimationFrame(raf);set(r.value)});
+  if(!RM)new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();const t0=performance.now();
+    const k=now=>{const t=Math.min(1,(now-t0)/2200),v=50+Math.sin(t*Math.PI*2)*22*(1-t);set(v.toFixed(1));r.value=Math.round(v);if(t<1)raf=requestAnimationFrame(k)};setTimeout(()=>raf=requestAnimationFrame(k),700)},{threshold:.5}).observe(c)});
 const lbx=$('#lbx'),lbi=$('#lbimg');let li=0;
 function setLb(i){li=(i+G.length)%G.length;lbi.style.opacity=0;const g=G[li];const im=new Image();
-  im.onload=()=>{lbi.src=im.src;lbi.alt=g[4];lbi.style.opacity=1};im.src=`imagenes/${g[0]}.webp`;$('#lbcnt').textContent=`${li+1} / ${G.length}`}
+  im.onload=()=>{lbi.src=im.src;lbi.alt=g[2];lbi.style.opacity=1};im.src=`imagenes/trabajos/${g[0]}.webp`;$('#lbcnt').textContent=`${li+1} / ${G.length}`}
 function openLb(i){setLb(i);lbx.showModal()}
 lbx.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a==='close'||e.target===lbx)lbx.close();else if(a==='prev')setLb(li-1);else if(a==='next')setLb(li+1)});
 lbx.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')setLb(li-1);if(e.key==='ArrowRight')setLb(li+1)});
