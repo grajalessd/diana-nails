@@ -229,7 +229,52 @@ input::placeholder{color:rgba(241,220,198,.55)}
 .chip{min-height:44px;padding:0 14px;border:1px solid var(--ld);background:transparent;cursor:pointer;font-size:14px;color:rgba(241,220,198,.86);transition:background-color .45s var(--e),color .45s,border-color .45s}
 .chip:hover{border-color:var(--champ)}
 .chip[aria-pressed="true"]{background:var(--champ);border-color:var(--champ);color:var(--ink);font-weight:600}
-.chip .x{opacity:.7;margin-left:4px;font-size:13px}
+.lbr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.lbr .lb{display:block;font:400 11px Mulish,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--champ)}
+.clr{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 2px 0 8px;margin:-6px -2px -6px 0;border:0;background:none;cursor:pointer;font:400 13px Mulish,sans-serif;color:rgba(241,220,198,.7);opacity:0;visibility:hidden;transform:translateX(6px);transition:opacity .4s,transform .5s var(--eo),visibility 0s .5s,color .3s}
+.clr.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s,transform .5s var(--eo),color .3s}
+.clr:hover{color:var(--cream)}
+.clr svg,.pk .rm svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.4}
+.picks{list-style:none;margin:0;padding:0}
+.pk{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s var(--eo),opacity .35s}
+.pk.in{grid-template-rows:1fr;opacity:1}
+.pk>div{min-height:0;overflow:hidden}
+.pk .row{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--ld);padding:2px 0}
+.pk .n{flex:1;min-width:0;font:400 17px/1.3 Marcellus,serif;color:var(--cream);padding:10px 0}
+.pk .p{font-size:14.5px;white-space:nowrap;color:rgba(241,220,198,.82)}
+.pk .p em{font-style:normal;font-weight:300;font-size:12px;color:var(--champ);margin-right:4px}
+.pk .rm{flex:none;width:44px;height:44px;margin-right:-7px;display:grid;place-items:center;border:0;background:none;color:rgba(241,220,198,.72);cursor:pointer;transition:color .3s,transform .4s var(--eo)}
+.pk .rm span{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--ld);transition:border-color .3s,background-color .3s}
+.pk .rm:hover{color:var(--ink)}.pk .rm:hover span{background:var(--champ);border-color:var(--champ)}
+.emw{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .5s var(--eo),opacity .35s}
+.emw>p{min-height:0;overflow:hidden}
+.emw.off{grid-template-rows:0fr;opacity:0}
+.emw.off>p{padding-top:0;padding-bottom:0;border-color:transparent}
+.empty{font-size:14.5px;line-height:1.55;color:rgba(241,220,198,.7);padding:14px 16px;border:1px dashed rgba(184,154,122,.45);transition:padding .5s var(--eo),border-color .3s}
+.opt{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;min-height:52px;padding:8px 0;border:0;background:none;cursor:pointer;text-align:left;color:var(--cream);font:400 15px Mulish,sans-serif}
+.opt small{display:block;font-size:13px;color:rgba(241,220,198,.6);margin-top:2px}
+.opt .bx{flex:none;width:22px;height:22px;border:1px solid var(--champ);display:grid;place-items:center;transition:background-color .35s}
+.opt .bx svg{width:13px;height:13px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:12;stroke-dashoffset:12;transition:stroke-dashoffset .4s var(--eo)}
+.opt[aria-pressed="true"] .bx{background:var(--champ)}
+.opt[aria-pressed="true"] .bx svg{stroke-dashoffset:0}
+.total{transition:opacity .4s}
+.total.zero{opacity:.45}
+.slip{scroll-margin-top:calc(var(--nav) + 16px)}
+.item .add{flex:none;align-self:center;width:28px;height:28px;border:1px solid rgba(122,95,69,.5);display:grid;place-items:center;color:var(--champd);transition:background-color .4s,border-color .4s,color .4s}
+.item .add svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.4;grid-area:1/1}
+.item .add .pl{transition:opacity .3s,transform .45s var(--eo)}
+.item .add .ck{opacity:0;transform:scale(.6);stroke-dasharray:12;stroke-dashoffset:12;transition:opacity .3s,transform .45s var(--eo),stroke-dashoffset .45s var(--eo)}
+.item.sel .add{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.item.sel .add .pl{opacity:0;transform:rotate(90deg) scale(.6)}
+.item.sel .add .ck{opacity:1;transform:none;stroke-dashoffset:0}
+.rbar{text-decoration:none;position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:55;min-height:58px;padding:0 18px;display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--cream);border:1px solid var(--champ);opacity:0;transform:translateY(130%);pointer-events:none;transition:transform .6s var(--eo),opacity .4s}
+.rbar.on{opacity:1;transform:none;pointer-events:auto}
+.rb-t{font:400 11px Mulish,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--champ);white-space:nowrap}
+.rb-i{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.rb-c{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb-go{display:inline-flex;align-items:center;gap:8px;font:600 12px Mulish,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--champ)}
+.rb-go svg{width:16px;height:12px;fill:none;stroke:currentColor;stroke-width:1.3}
+@media (min-width:900px){.rbar{display:none}}
 .chips.days{flex-wrap:nowrap;gap:6px}
 .chips.days .chip{flex:1 1 0;min-width:0;padding:0 2px}
 .chips.slots .chip{flex:1 1 0}
@@ -612,13 +657,17 @@ input::placeholder{color:rgba(241,220,198,.55)}
 
     <form class="slip" id="reserva" data-r style="--d:.12s" onsubmit="return false" aria-labelledby="h-res">
       <h3 id="h-res">Tu reserva</h3>
-      <p class="sub">Elige con calma. Diana te confirma el espacio por WhatsApp.</p>
-      <div class="fld"><label for="svc">Servicio</label><div class="sel-w"><select id="svc"></select></div></div>
-      <div class="fld"><span class="lb" id="lb-ext">Complementos</span><div class="chips" id="extras" role="group" aria-labelledby="lb-ext"></div></div>
-      <div class="fld"><span class="lb" id="lb-day">Día</span><div class="chips days" id="days" role="group" aria-labelledby="lb-day"></div></div>
-      <div class="fld"><span class="lb" id="lb-slot">Franja horaria</span><div class="chips slots" id="slots" role="group" aria-labelledby="lb-slot"></div></div>
+      <p class="sub">Elige en la carta, dinos cuándo te queda bien y envíala. Diana te confirma por WhatsApp.</p>
+      <div class="fld">
+        <div class="lbr"><span class="lb">Tus servicios</span><button type="button" class="clr" data-clr="svc">Quitar todo<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button></div>
+        <ul class="picks" id="picks"></ul>
+        <div class="emw"><p class="empty">Toca un servicio de la carta y aparecerá aquí. Puedes elegir varios y quitarlos con la&nbsp;×.</p></div>
+        <button type="button" class="opt" id="dis" aria-pressed="false"><span class="bx" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span><span>Quiero un diseño<small>Se cotiza al ver la foto de tu idea</small></span></button>
+      </div>
+      <div class="fld"><div class="lbr"><span class="lb" id="lb-day">¿Qué día?</span><button type="button" class="clr" data-clr="day">Quitar<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button></div><div class="chips days" id="days" role="group" aria-labelledby="lb-day"></div></div>
+      <div class="fld"><div class="lbr"><span class="lb" id="lb-slot">¿En qué momento?</span><button type="button" class="clr" data-clr="slot">Quitar<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button></div><div class="chips slots" id="slots" role="group" aria-labelledby="lb-slot"></div></div>
       <div class="fld"><label for="nm">Tu nombre</label><input type="text" id="nm" autocomplete="given-name" placeholder="¿Cómo te llamas?"></div>
-      <div class="total">
+      <div class="total" id="total">
         <div><span class="lb">Valor estimado</span><p class="dur" id="dur"></p></div>
         <p class="amt"><em id="from">desde</em><span class="odo" id="amt"></span></p>
       </div>
@@ -771,6 +820,7 @@ input::placeholder{color:rgba(241,220,198,.55)}
   </div>
 </footer>
 
+<a class="rbar" id="rbar" href="#reserva" aria-hidden="true" tabindex="-1"><span class="rb-i"><span class="rb-t">Mi reserva</span><span class="rb-c" id="rbc"></span></span><span class="rb-go">Ver<svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></span></a>
 <a class="fab wa-gen" id="fab" href="#" target="_blank" rel="noopener" aria-label="Escribir a Diana por WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
 
 <dialog class="lbx" id="lbx" aria-label="Foto del trabajo">
@@ -1135,52 +1185,65 @@ const S=[
  {id:'ra',g:'spa',n:'Retiro de acrílico o gel',m:'retiro de acrílico o gel',p:20000},
  {id:'rs',g:'spa',n:'Retiro de semipermanente',m:'retiro de semipermanente',p:15000}
 ];
-const X=[
- {id:'dis',n:'Diseño',m:'diseño',p:0,lab:'se cotiza'},
- {id:'spa',n:'Spa de manos o pies',m:'spa de manos o pies',p:27000},
- {id:'rs',n:'Retiro de semi',m:'retiro de semipermanente',p:15000},
- {id:'ra',n:'Retiro de acrílico',m:'retiro de acrílico',p:20000}
-];
 const DAYS=[['Lun','el lunes'],['Mar','el martes'],['Mié','el miércoles'],['Jue','el jueves'],['Vie','el viernes'],['Sáb','el sábado']];
 const SLOTS=[['Mañana','en la mañana'],['Mediodía','al mediodía'],['Tarde','en la tarde']];
-const st={svc:'semi',ex:new Set(),day:1,slot:2,name:''};
-const sel=$('#svc');
+const st={svc:[],dis:false,day:-1,slot:-1,name:''};
+const XS='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>';
 [['unas','Uñas'],['combos','Combinaciones'],['spa','Spa y retiros']].forEach(([g,l])=>{
-  const og=document.createElement('optgroup');og.label=l;
-  S.filter(s=>s.g===g).forEach(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=s.n;og.appendChild(o)});
-  sel.appendChild(og);
   const ul=$(`[data-group="${g}"]`);
   S.filter(s=>s.g===g).forEach(s=>{const li=document.createElement('li');
-    li.innerHTML=`<button type="button" class="item" data-s="${s.id}"><span><span class="n">${s.n}</span>${s.d?`<small>Duración: ${s.d}</small>`:''}</span><span class="dots" aria-hidden="true"></span><span class="p">${s.from?'<em>desde</em>':''}${fmt(s.p)}</span></button>`;
+    li.innerHTML=`<button type="button" class="item" data-s="${s.id}" aria-pressed="false"><span><span class="n">${s.n}</span>${s.d?`<small>Duración: ${s.d}</small>`:''}</span><span class="dots" aria-hidden="true"></span><span class="p">${s.from?'<em>desde</em>':''}${fmt(s.p)}</span><span class="add" aria-hidden="true"><svg class="pl" viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9"/></svg><svg class="ck" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></button>`;
     ul.appendChild(li)});
 });
-$$('.item').forEach(b=>b.addEventListener('click',()=>{st.svc=b.dataset.s;render();
-  if(innerWidth<900)$('#reserva').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}));
-sel.addEventListener('change',()=>{st.svc=sel.value;render()});
+const toggleSvc=id=>{const i=st.svc.indexOf(id);i<0?st.svc.push(id):st.svc.splice(i,1);render()};
+$$('.item').forEach(b=>b.addEventListener('click',()=>toggleSvc(b.dataset.s)));
 const chipset=(wrap,items,onTap)=>items.forEach((h,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.innerHTML=h;
   b.addEventListener('click',()=>{onTap(i);render()});wrap.appendChild(b)});
-chipset($('#extras'),X.map(x=>`${x.n}<span class="x">${x.p?'+'+fmt(x.p):'· '+x.lab}</span>`),i=>{const id=X[i].id;st.ex.has(id)?st.ex.delete(id):st.ex.add(id)});
-chipset($('#days'),DAYS.map(d=>d[0]),i=>st.day=i);
-chipset($('#slots'),SLOTS.map(s=>s[0]),i=>st.slot=i);
+chipset($('#days'),DAYS.map(d=>d[0]),i=>st.day=st.day===i?-1:i);
+chipset($('#slots'),SLOTS.map(s=>s[0]),i=>st.slot=st.slot===i?-1:i);
+$('#dis').addEventListener('click',()=>{st.dis=!st.dis;render()});
+$$('.clr').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.clr;if(k==='svc')st.svc=[];else st[k]=-1;render()}));
 $('#nm').addEventListener('input',e=>{st.name=e.target.value.trim();render()});
+const picks=$('#picks');
+function renderPicks(){
+  const cur=new Map([...picks.children].map(li=>[li.dataset.id,li]));
+  st.svc.forEach(id=>{let li=cur.get(id);cur.delete(id);
+    if(li){clearTimeout(li._t);li.classList.remove('out');li.classList.add('in');picks.appendChild(li);return}
+    const s=S.find(x=>x.id===id);li=document.createElement('li');li.className='pk';li.dataset.id=id;
+    li.innerHTML=`<div><div class="row"><span class="n">${s.n}</span><span class="p">${s.from?'<em>desde</em>':''}${fmt(s.p)}</span><button type="button" class="rm" aria-label="Quitar ${s.n}"><span>${XS}</span></button></div></div>`;
+    li.querySelector('.rm').addEventListener('click',()=>toggleSvc(id));
+    picks.appendChild(li);requestAnimationFrame(()=>requestAnimationFrame(()=>li.classList.add('in')));
+  });
+  cur.forEach(li=>{if(li.classList.contains('out'))return;li.classList.add('out');li.classList.remove('in');li._t=setTimeout(()=>li.remove(),520)});
+}
 const amt=odometer($('#amt'),{stagger:.04});
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];
+const rbar=$('#rbar'),rbc=$('#rbc');
 function render(){
-  const s=S.find(x=>x.id===st.svc);sel.value=s.id;
-  $$('.item').forEach(b=>b.classList.toggle('sel',b.dataset.s===s.id));
-  $$('#extras .chip').forEach((b,i)=>b.setAttribute('aria-pressed',st.ex.has(X[i].id)));
+  const sv=st.svc.map(id=>S.find(x=>x.id===id)),n=sv.length;
+  $$('.item').forEach(b=>{const on=st.svc.includes(b.dataset.s);b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)});
+  renderPicks();
+  $('.emw').classList.toggle('off',n>0);
+  $('#dis').setAttribute('aria-pressed',st.dis);
   $$('#days .chip').forEach((b,i)=>b.setAttribute('aria-pressed',i===st.day));
   $$('#slots .chip').forEach((b,i)=>b.setAttribute('aria-pressed',i===st.slot));
-  const ex=X.filter(x=>st.ex.has(x.id)),total=s.p+ex.reduce((a,x)=>a+x.p,0),from=!!(s.from||st.ex.has('dis'));
-  amt(fmt(total));$('#from').classList.toggle('on',from);$('#amtLive').textContent='Valor estimado: '+(from?'desde ':'')+fmt(total);
-  $('#dur').textContent=s.d?'Duración aproximada: '+s.d:'Duración: Diana te la confirma';
-  const dep=$('#dep');dep.classList.toggle('must',!!s.dep);
-  dep.textContent=s.dep?'Para este servicio separamos tu hora con un abono de $20.000.':'Algunos servicios se separan con un abono de $20.000.';
+  $('[data-clr="svc"]').classList.toggle('on',n>1);
+  $('[data-clr="day"]').classList.toggle('on',st.day>=0);
+  $('[data-clr="slot"]').classList.toggle('on',st.slot>=0);
+  const total=sv.reduce((a,x)=>a+x.p,0),from=!!(sv.some(x=>x.from)||st.dis);
+  amt(fmt(total));$('#from').classList.toggle('on',from&&n>0);$('#total').classList.toggle('zero',!n);
+  $('#amtLive').textContent=n?'Valor estimado: '+(from?'desde ':'')+fmt(total):'';
+  $('#dur').textContent=!n?'Elige al menos un servicio':n===1?(sv[0].d?'Duración aproximada: '+sv[0].d:'Diana te confirma la duración'):`${n} servicios · Diana te confirma la duración`;
+  const dep=$('#dep'),must=sv.some(x=>x.dep);dep.classList.toggle('must',must);
+  dep.textContent=must?'Para este servicio separamos tu hora con un abono de $20.000.':'Algunos servicios se separan con un abono de $20.000.';
   let m='Hola Diana'+(st.name?`, soy ${st.name}`:'')+'. ';
-  m+=`Me gustaría reservar ${s.m}`+(ex.length?` con ${list(ex.map(x=>x.m))}`:'')+'. ';
-  m+=`¿Tendrías espacio ${DAYS[st.day][1]} ${SLOTS[st.slot][1]}?`;
-  if(st.ex.has('dis'))m+=' Te envío la foto del diseño.';
+  m+=n?`Me gustaría reservar ${list(sv.map(x=>x.m))}`+(st.dis?', con diseño':'')+'. ':'Me gustaría agendar una cita'+(st.dis?' con diseño':'')+'. ';
+  const d=st.day>=0?DAYS[st.day][1]:'',h=st.slot>=0?SLOTS[st.slot][1]:'';
+  m+=d&&h?`¿Tendrías espacio ${d} ${h}?`:d?`¿Tendrías espacio ${d}?`:h?`¿Tendrías espacio algún día ${h}?`:'¿Qué espacios tienes disponibles?';
+  if(st.dis)m+=' Te envío la foto del diseño.';
   $('#pv').textContent=m;$('#send').href=wa(m);
+  rbc.textContent=n?`${n===1?sv[0].n:n+' servicios'} · ${from?'desde ':''}${fmt(total)}`:'';
+  if(window.__rbar)window.__rbar();
 }
 render();
 
@@ -1298,6 +1361,13 @@ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navLink
 const fab=$('#fab'),hideOn=new Set();
 const fo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?hideOn.add(e.target):hideOn.delete(e.target));fab.classList.toggle('hide',hideOn.size>0)});
 [$('#reserva'),$('.foot'),$('.hero'),$('#gsend')].forEach(el=>fo.observe(el));
+/* barra "Mi reserva" en el celular: aparece en la carta cuando hay servicios y el formulario no se ve */
+let inCarta=false,slipVis=false;
+window.__rbar=()=>{const on=st.svc.length>0&&inCarta&&!slipVis;rbar.classList.toggle('on',on);rbar.setAttribute('aria-hidden',!on);rbar.tabIndex=on?0:-1;
+  on?hideOn.add(rbar):hideOn.delete(rbar);if(!slipVis||on)fab.classList.toggle('hide',hideOn.size>0)};
+new IntersectionObserver(es=>{es.forEach(e=>{if(e.target.id==='carta')inCarta=e.isIntersecting;else slipVis=e.isIntersecting});window.__rbar()},{threshold:[0,.15]}).observe($('#carta'));
+new IntersectionObserver(es=>{es.forEach(e=>slipVis=e.intersectionRatio>.15);window.__rbar()},{threshold:[0,.15]}).observe($('#reserva'));
+rbar.addEventListener('click',e=>{e.preventDefault();$('#reserva').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
 })();
 </script>
 </body>
