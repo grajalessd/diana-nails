@@ -167,7 +167,7 @@ button{font:inherit;color:inherit}
 .hero h1 .l{display:block}
 .hero .sub{margin:clamp(24px,3vw,36px) 0 clamp(28px,3vw,40px);max-width:30em;font-size:clamp(17px,1.4vw,19.5px);color:rgba(241,220,198,.86)}
 .ctas{display:flex;flex-wrap:wrap;gap:14px}
-.hero .fx{opacity:0;transform:translateY(22px);transition:opacity 1.3s var(--eo),transform 1.3s var(--eo);transition-delay:var(--d)}
+.hero .fx{opacity:0;transform:translateY(22px);transition:opacity .7s var(--eo),transform 1.3s var(--eo);transition-delay:var(--d)}
 .loaded .hero .fx{opacity:1;transform:none}
 
 .tone{justify-self:end;width:min(100%,300px);display:grid;gap:18px}
@@ -532,7 +532,7 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8}
 /* ---------- CIERRE ---------- */
 .foot{background:var(--ink);color:var(--cream);border-top:1px solid var(--ld);padding:clamp(90px,12vw,170px) var(--pad) calc(40px + env(safe-area-inset-bottom,0px))}
 .foot .big{max-width:var(--max);margin:0 auto;font:400 clamp(46px,8.4vw,132px)/1 Marcellus,serif;letter-spacing:-.018em}
-.foot .big span{opacity:var(--o,.14);transition:opacity .3s linear}
+.foot .big span{opacity:var(--o,.4);transition:opacity .3s linear}
 .foot .row{max-width:var(--max);margin:clamp(60px,8vw,110px) auto 0;padding-top:32px;border-top:1px solid var(--ld);display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
 .foot .lg{width:180px}
 .foot .soc{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 30px;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
@@ -639,7 +639,7 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8}
 
 <div class="pre" id="pre" aria-hidden="true">
   <div class="box">
-    <img class="mk" src="imagenes/monograma-crema.png" alt="">
+    <img class="mk" src="imagenes/monograma-crema.png" alt="" width="386" height="356">
     <div class="bar"><i></i></div>
     <div class="num"><span class="odo" id="preNum"></span><span>%</span></div>
   </div>
@@ -684,13 +684,13 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8}
   <div class="top">
     <div>
       <h1 id="h1" class="split"><span class="l">La belleza está</span><span class="l c2">en los detalles.</span></h1>
-      <p class="sub fx" style="--d:.55s">Uñas hechas a mano en un estudio privado de Los Alpes. Semipermanente, acrílicas, press on, pedicure y spa, con Diana dedicada a ti de principio a fin.</p>
-      <div class="ctas fx" style="--d:.7s">
+      <p class="sub fx" style="--d:.3s">Uñas hechas a mano en un estudio privado de Los Alpes. Semipermanente, acrílicas, press on, pedicure y spa, con Diana dedicada a ti de principio a fin.</p>
+      <div class="ctas fx" style="--d:.45s">
         <a class="btn gold mag" href="#reserva"><span>Reservar mi cita</span></a>
         <a class="btn line mag" href="#carta"><span>Servicios y precios</span></a>
       </div>
     </div>
-    <div class="tone fx" style="--d:.85s">
+    <div class="tone fx" style="--d:.6s">
       <div class="tcard">
         <img id="tA" class="show" src="imagenes/unas-ciruela.webp" alt="Uñas cortas en tono ciruela con brillo espejo" width="1274" height="1545" fetchpriority="high">
         <img id="tB" class="back" src="imagenes/unas-ciruela.webp" alt="" width="1274" height="1545">
@@ -702,7 +702,7 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8}
       </div>
     </div>
   </div>
-  <div class="proof fx" style="--d:1s">
+  <div class="proof fx" style="--d:.75s">
     <div><b>Garantía de 5 días</b><span>Si el esmalte se levanta o se desprende, lo revisamos contigo sin costo.</span></div>
     <div><b>Esterilizado en autoclave</b><span>Tu instrumental llega sellado y se abre frente a ti.</span></div>
     <div><b>Fórmulas sin TPO</b><span>Esmaltes y acrílicos Organic, más amables con tu uña natural.</span></div>
@@ -867,7 +867,7 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8}
         <div class="gcard" id="gcard">
           <span class="edge" aria-hidden="true"></span>
           <div class="top"><img class="lg" src="imagenes/logo-horizontal.png" alt="Diana Niño Nail Suite" loading="lazy" width="881" height="225"><span class="kind">Bono de regalo</span></div>
-          <p class="val"><span class="odo" id="gval"></span></p>
+          <p class="val"><span class="odo" id="gval"></span><span class="sr" id="gvalsr"></span></p>
           <p class="for" id="gfor"></p>
         </div>
         <div class="pocket" aria-hidden="true"><i></i><svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,0 50,64 100,0"/><path d="M0 0V100H100V0"/></svg></div>
@@ -1290,7 +1290,7 @@ function onScroll(){
   pouch.classList.toggle('done',pp>=.98);
   const hr=hygImg.parentElement.getBoundingClientRect();hygImg.style.setProperty('--py',(-clamp((vh-hr.top)/(vh+hr.height),0,1)*16).toFixed(1)+'%');
   const br=big.getBoundingClientRect();const bp=clamp((vh*.9-br.top)/(vh*.45),0,1);
-  bigW.forEach((w,i)=>w.style.setProperty('--o',clamp(.14+(bp*(bigW.length+1)-i)*.86,.14,1).toFixed(2)));
+  bigW.forEach((w,i)=>w.style.setProperty('--o',clamp(.4+(bp*(bigW.length+1)-i)*.6,.4,1).toFixed(2)));
 }
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
 addEventListener('resize',onScroll,{passive:true});
@@ -1462,7 +1462,7 @@ lbx.addEventListener('touchend',e=>{if(tsx===null)return;const d=e.changedTouche
 
 /* ---------- BONO: sobre lacrado ---------- */
 const gcard=$('#gcard'),gval=odometer($('#gval'),{stagger:.05}),gfor=$('#gfor'),gsend=$('#gsend'),env=$('#env'),gseal=$('#seal');let gv=85000,gn='',opened=false;
-function gRender(){gval(fmt(gv));$('#gval').parentElement.setAttribute('aria-label',fmt(gv));
+function gRender(){gval(fmt(gv));$('#gvalsr').textContent=fmt(gv);
   gfor.textContent=gn?'Para '+gn:'';gfor.classList.toggle('on',!!gn);
   gsend.dataset.m=`Hola Diana, quiero un bono de regalo de ${fmt(gv)}${gn?' para '+gn:''}.`;gsend.href=wa(gsend.dataset.m)}
 
