@@ -1,0 +1,12 @@
+.git
+.gitignore
+.nojekyll
+.assetsignore
+wrangler.jsonc
+CLAUDE.md
+cliente
+.claude
+.impeccable
+.DS_Store
+.env
+_headers
