@@ -4,3 +4,5 @@ cliente/
 .DS_Store
 .env
 .impeccable/
+0*-*.md
+.wrangler/

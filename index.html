@@ -108,6 +108,7 @@ button{font:inherit;color:inherit}
 /* ---------- pantalla de carga (contador rodante, Lusion) ---------- */
 .pre{position:fixed;inset:0;z-index:150;background:var(--ink);color:var(--cream);display:grid;place-items:center;clip-path:inset(0 0 0 0);transition:clip-path .8s var(--eio)}
 .pre.out{clip-path:inset(0 0 100% 0)}
+html:not(.js) .pre{display:none}
 .pre .box{display:grid;justify-items:center;gap:26px}
 .pre .mk{width:min(96px,26vw);opacity:0;-webkit-mask:linear-gradient(120deg,#000 40%,transparent 60%) 100% 0/300% 100% no-repeat;mask:linear-gradient(120deg,#000 40%,transparent 60%) 100% 0/300% 100% no-repeat;transition:opacity .2s,-webkit-mask-position .7s var(--e),mask-position .7s var(--e)}
 .pre.go .mk{opacity:1;-webkit-mask-position:0 0;mask-position:0 0}
@@ -160,14 +161,14 @@ button{font:inherit;color:inherit}
 .hero{position:relative;min-height:100svh;background:var(--ink);color:var(--cream);overflow:hidden;display:grid;grid-template-rows:1fr auto;padding:calc(var(--nav) + clamp(28px,5vw,64px)) var(--pad) 0}
 .fluid{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(22,20,19,.86) 0%,rgba(22,20,19,.55) 34%,rgba(22,20,19,0) 62%),linear-gradient(180deg,rgba(22,20,19,.5),transparent 20%,transparent 70%,rgba(22,20,19,.9))}
-.hero .sub,.hero .tlab,.hero .paint-hint,.proof{text-shadow:0 1px 14px rgba(22,20,19,.95),0 0 2px rgba(22,20,19,.6)}
+.hero .sub,.hero .tlab,.hero .paint-hint{text-shadow:0 1px 14px rgba(22,20,19,.95),0 0 2px rgba(22,20,19,.6)}
 .hero .top{position:relative;z-index:2;max-width:var(--max);width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(32px,5vw,80px);align-items:end;pointer-events:none}
 .hero .top a,.hero .top button{pointer-events:auto}
 .hero h1{font-size:clamp(50px,8.6vw,138px);line-height:.98;letter-spacing:-.018em}
 .hero h1 .l{display:block}
 .hero .sub{margin:clamp(24px,3vw,36px) 0 clamp(28px,3vw,40px);max-width:30em;font-size:clamp(17px,1.4vw,19.5px);color:rgba(241,220,198,.86)}
 .ctas{display:flex;flex-wrap:wrap;gap:14px}
-.hero .fx{opacity:0;transform:translateY(22px);transition:opacity .7s var(--eo),transform 1.3s var(--eo);transition-delay:var(--d)}
+.js .hero .fx{opacity:0;transform:translateY(22px);transition:opacity .7s var(--eo),transform 1.3s var(--eo);transition-delay:var(--d)}
 .loaded .hero .fx{opacity:1;transform:none}
 .hero .sub.fx{opacity:1}
 
@@ -188,11 +189,6 @@ button{font:inherit;color:inherit}
 .sw button[aria-pressed="true"]::after{transform:translateX(-50%) scaleX(1)}
 .paint-hint{font-size:13px;color:rgba(241,220,198,.82);margin-top:16px}
 
-.proof{position:relative;z-index:2;max-width:var(--max);width:100%;margin:clamp(40px,6vw,80px) auto 0;background:linear-gradient(180deg,rgba(22,20,19,.55),rgba(22,20,19,.85));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ld)}
-.proof div{padding:22px 24px 30px 0}
-.proof div+div{padding-left:24px;border-left:1px solid var(--ld)}
-.proof b{display:block;font:400 clamp(20px,1.8vw,25px)/1.15 Marcellus,serif;color:var(--cream);margin-bottom:6px}
-.proof span{font-size:14px;line-height:1.55;color:rgba(241,220,198,.8);display:block;max-width:24em}
 
 /* ---------- PAUSA: una gota de laca que respira ----------
    Escena fija (The Watch / Active Theory): la gota cambia de forma
@@ -205,7 +201,8 @@ button{font:inherit;color:inherit}
 .p-head .lead{margin-top:18px;color:rgba(241,220,198,.78);font-size:16px}
 .moms{grid-area:3/1;list-style:none;margin:clamp(16px,3svh,40px) 0 0;padding:0;border-top:1px solid var(--ld);display:grid}
 .moms li{border-bottom:1px solid var(--ld);padding:clamp(8px,1.4svh,14px) 0;transition:opacity .7s var(--e)}
-.moms li:not(.on){opacity:.55}
+.moms h3{transition:opacity .7s var(--e)}
+.moms li:not(.on) h3{opacity:.55}
 .moms .when{display:block;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--champ);margin-bottom:5px}
 .moms h3{font-size:clamp(20px,min(2vw,3.6svh),28px)}
 .moms .bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .9s var(--eo)}
@@ -569,6 +566,64 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8}
 .fab .ico{width:26px;height:26px}
 .fab.hide{opacity:0;transform:translateY(20px) scale(.8);pointer-events:none}
 
+/* ---------- v3 · LA LENTE DEL DETALLE ----------
+   Bajar es acercarse (Cartier / Hermès: el lujo se demuestra de cerca).
+   Visor de enfoque fijo, titulares que encuentran el foco y una capa
+   de brillo de laca que une toda la página. */
+.hero{padding-bottom:clamp(36px,7svh,84px)}
+.item small.ch{color:rgba(22,20,19,.7)}
+.js h2.split{filter:blur(9px);transition:filter 1.3s var(--eo)}
+.js h2.split.in{filter:none}
+.amb{position:fixed;inset:0;z-index:55;pointer-events:none;overflow:hidden}
+.amb::before{content:"";position:absolute;inset:0;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .45 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/180px 180px}
+.amb::after{content:"";position:absolute;left:-50%;top:-50%;width:200%;height:200%;background:radial-gradient(closest-side at 40% 45%,rgba(241,220,198,.06),transparent 70%),radial-gradient(closest-side at 64% 58%,rgba(184,154,122,.05),transparent 65%);animation:sheen 70s var(--eio) -24s infinite alternate}
+@keyframes sheen{to{transform:translate3d(16%,10%,0) rotate(9deg)}}
+body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
+.lens{position:fixed;left:0;top:50%;z-index:57;display:flex;align-items:baseline;gap:14px;white-space:nowrap;font:600 10.5px/1 Mulish,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--cream);mix-blend-mode:difference;transform-origin:0 0;transform:rotate(-90deg) translate(-50%,calc(var(--pad)/2 - 7px));pointer-events:none;opacity:0;transition:opacity 1s var(--eo)}
+.loaded .lens{opacity:.78}
+.lens .lo{font:400 14px/1 Marcellus,serif;letter-spacing:.03em;text-transform:none;transition:opacity .3s var(--e),filter .3s var(--e)}
+.lens .lo.sw{opacity:0;filter:blur(4px)}
+.lens .ld{display:inline-flex;align-items:baseline;gap:4px}
+.lens .odo{font:400 14px/1 Marcellus,serif;letter-spacing:0}
+
+/* ---------- v3 · CURADO: mantener presionado (ohora: el curado como instante del oficio) ---------- */
+.cure .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(40px,6vw,100px);align-items:center}
+.cure .q{font:400 clamp(19px,1.8vw,24px)/1.3 Marcellus,serif;color:var(--champ);margin-bottom:18px}
+.cure h2{font-size:clamp(46px,7vw,108px);line-height:1}
+.cure .c-how{margin-top:24px;color:rgba(241,220,198,.8)}
+.gar{position:relative;margin-top:clamp(30px,4vw,48px);padding-top:26px;border-top:1px solid var(--ld);display:grid;gap:10px;justify-items:start}
+.gar>*{transition:opacity 1s var(--eo),transform 1.2s var(--eo),filter 1.2s var(--eo)}
+.gar>:nth-child(2){transition-delay:.08s}.gar>:nth-child(3){transition-delay:.16s}
+.gar::after{content:"";position:absolute;left:0;top:30px;width:min(100%,320px);height:110px;pointer-events:none;background:linear-gradient(rgba(241,220,198,.16),rgba(241,220,198,.16)) 0 4px/64% 28px no-repeat,linear-gradient(rgba(241,220,198,.09),rgba(241,220,198,.09)) 0 54px/100% 12px no-repeat,linear-gradient(rgba(241,220,198,.09),rgba(241,220,198,.09)) 0 76px/72% 12px no-repeat;filter:blur(6px);opacity:0;transition:opacity .9s var(--e)}
+.js .cure:not(.done) .gar::after{opacity:1}
+.gar h3{font-size:clamp(28px,2.8vw,40px);color:var(--cream)}
+.gar p{color:rgba(241,220,198,.82);max-width:26em;margin-bottom:14px}
+.js .cure:not(.done) .gar>*{opacity:0;transform:translateY(14px);filter:blur(6px)}
+.c-vis{position:relative;display:grid;justify-items:center;gap:30px;padding-top:64px}
+.lamp{position:absolute;top:8px;left:50%;width:min(80%,320px);height:1px;transform:translateX(-50%);background:rgba(241,220,198,.42);transition:background-color .4s}
+.lamp::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;border:1px solid rgba(241,220,198,.42);border-bottom:0}
+.lamp i{position:absolute;left:3%;right:3%;top:1px;height:clamp(300px,42vw,400px);background:linear-gradient(180deg,rgba(241,220,198,.5),rgba(241,220,198,.1) 60%,transparent);clip-path:polygon(6% 0,94% 0,100% 100%,0 100%);opacity:0;transition:opacity .45s var(--e)}
+.cure.on .lamp{background:var(--cream)}
+.cure.on .lamp i{opacity:.85}
+.cure.done .lamp i{opacity:.14}
+.nail{width:min(54vw,290px);height:auto;position:relative;z-index:1;overflow:visible;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
+.nail .ns0{stop-color:color-mix(in srgb,var(--lc,#751a57) 62%,#FAF7F4)}
+.nail .ns1{stop-color:var(--lc,#751a57)}
+.nail .ns2{stop-color:color-mix(in srgb,var(--lc,#751a57) 52%,#161413)}
+.nail .edge{fill:none;stroke:rgba(241,220,198,.35);stroke-width:1;vector-effect:non-scaling-stroke}
+.nail .wet{fill:url(#nwet);opacity:calc(1 - var(--p,0));transform-box:view-box;transform-origin:100px 130px;animation:wet 4.6s ease-in-out -2s infinite alternate}
+@keyframes wet{to{transform:translate(9px,-7px) scale(1.07,.93)}}
+.cure.done .nail .wet{animation:none}
+.nail .gloss{opacity:var(--p,0)}
+.nail .gloss rect{fill:url(#nshine);transform:translateX(calc(var(--p,0)*150px))}
+.hold{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;width:min(100%,330px);min-height:58px;padding:0 22px;border:1px solid rgba(241,220,198,.45);border-radius:0;background:none;color:var(--cream);font:600 12.5px/1 Mulish,sans-serif;letter-spacing:.22em;text-transform:uppercase;text-align:left;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;overflow:hidden;transition:border-color .4s,color .4s,scale .16s var(--e)}
+.hold:active{scale:.98}
+.hold .hp{position:absolute;inset:0;pointer-events:none}
+.hold .hp i{position:absolute;inset:0;background:rgba(184,154,122,.3);transform-origin:left;transform:scaleX(var(--p,0))}
+.hold .ht,.hold .hn{position:relative;z-index:1}
+.hold .hn{display:inline-flex;align-items:baseline;gap:2px;font:400 18px/1 Marcellus,serif;letter-spacing:0}
+.cure.done .hold{border-color:var(--champ);color:var(--champ);cursor:default}
+
 /* ---------- responsive ---------- */
 @media (min-width:900px) and (min-height:780px){.slip{position:sticky;top:calc(var(--nav) + 24px)}}
 @media (max-width:1180px){.nav ul{gap:20px}.nav .ig{display:none}}
@@ -588,9 +643,6 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8}
   .sw{grid-area:3/1/4/3;gap:10px;flex-wrap:nowrap;margin-top:14px}
   .sw button{width:34px;height:46px}
   .gcard .kind{font-size:11px;letter-spacing:.16em;white-space:nowrap}
-  .proof{grid-template-columns:minmax(0,1fr)}
-  .proof div,.proof div+div{padding:18px 0;border-left:0;border-bottom:1px solid var(--ld)}
-  .proof div:last-child{border-bottom:0}
   .ritual .pin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;padding-top:calc(var(--nav) + 14px);padding-bottom:58px}
   .p-head{grid-area:1/1}
   .p-head h2{font-size:clamp(36px,10vw,52px)}
@@ -604,7 +656,7 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8}
   .moms li.on{opacity:1;visibility:visible;transition:opacity .7s var(--e)}
   .moms .bd{grid-template-rows:1fr}
   .r-prog span{display:none}
-  .book .wrap,.hyg .wrap,.gift .wrap,.loc .wrap{grid-template-columns:minmax(0,1fr)}
+  .book .wrap,.hyg .wrap,.gift .wrap,.loc .wrap,.cure .wrap{grid-template-columns:minmax(0,1fr)}
   .gift .stage{order:2}
   .dial{width:min(100%,340px)}
   .book .head,.works .head{grid-template-columns:minmax(0,1fr)}
@@ -613,6 +665,10 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8}
   .rit{width:58vw}
   .rit.wide{width:74vw}
   .hyg figure{max-width:none}
+  .cure .wrap{gap:0}
+  .cure .c-txt{display:contents}
+  .cure .c-vis{order:2;margin-top:44px}
+  .cure .gar{order:3;margin-top:40px}
   .foot .row{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
 }
 @media (max-width:520px){
@@ -677,6 +733,9 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8}
   </div>
 </div>
 
+<div class="amb" aria-hidden="true"></div>
+<div class="lens" id="lens" aria-hidden="true"><span class="lk">Enfoque</span><span class="lo" id="lensO">tu mano</span><span class="ld"><span class="odo" id="lensN"></span> cm</span></div>
+
 <main id="contenido">
 
 <!-- PORTADA: laca viva -->
@@ -684,10 +743,10 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8}
   <canvas class="fluid" id="fluid" aria-hidden="true"></canvas>
   <div class="top">
     <div>
-      <h1 id="h1" class="split"><span class="l">La belleza está</span><span class="l c2">en los detalles.</span></h1>
-      <p class="sub fx" style="--d:.3s">Uñas hechas a mano en un estudio privado de Los Alpes. Semipermanente, acrílicas, press on, pedicure y spa, con Diana dedicada a ti de principio a fin.</p>
+      <h1 id="h1" class="split"><span class="l">Hechas para</span><span class="l">verse <span class="c2">de cerca.</span></span></h1>
+      <p class="sub fx" style="--d:.3s">Soy Diana Niño y te atiendo yo, de principio a fin, en mi estudio privado de Los Alpes. Semipermanente, acrílicas, press on, pedicure y spa.</p>
       <div class="ctas fx" style="--d:.45s">
-        <a class="btn gold mag" href="#reserva"><span>Reservar mi cita</span></a>
+        <a class="btn gold mag" href="#reserva"><span>Quiero mi cita</span></a>
         <a class="btn line mag" href="#carta"><span>Servicios y precios</span></a>
       </div>
     </div>
@@ -703,18 +762,13 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8}
       </div>
     </div>
   </div>
-  <div class="proof fx" style="--d:.75s">
-    <div><b>Garantía de 5 días</b><span>Si el esmalte se levanta o se desprende, lo revisamos contigo sin costo.</span></div>
-    <div><b>Esterilizado en autoclave</b><span>Tu instrumental llega sellado y se abre frente a ti.</span></div>
-    <div><b>Fórmulas sin TPO</b><span>Esmaltes y acrílicos Organic, más amables con tu uña natural.</span></div>
-  </div>
 </section>
 
 <!-- TRABAJOS: carrete -->
 <section class="band nude works" id="trabajos" aria-labelledby="h-trab">
   <div class="wrap head">
     <div><h2 id="h-trab" class="split">Cada trazo, <span class="c2">con intención.</span></h2>
-    <p data-r style="--d:.1s">Arrastra para recorrerlos y toca uno para verlo en grande.</p></div>
+    <p data-r style="--d:.1s">Trabajos reales de Diana. Arrástralos y toca uno para verlo en grande.</p></div>
     <a class="btn ink" data-r href="https://www.instagram.com/diananino.nails/" target="_blank" rel="noopener"><span>Ver más en Instagram</span></a>
   </div>
   <div class="reel" id="reel" tabindex="0" aria-label="Carrete de trabajos. Usa las flechas del teclado para recorrerlo.">
@@ -747,6 +801,42 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8}
         </div>
         <figcaption>Nude con destellos en la punta</figcaption>
       </figure>
+    </div>
+  </div>
+</section>
+
+<!-- CURADO: mantener presionado para curar la laca (el único momento interactivo de la v3) -->
+<section class="band dark cure" id="curado" aria-labelledby="h-cure">
+  <div class="wrap">
+    <div class="c-txt">
+      <p class="q" data-r>¿Se te levantan a los pocos días?</p>
+      <h2 id="h-cure" class="split">Hecha para <span class="c2">quedarse.</span></h2>
+      <p class="lead c-how" data-r style="--d:.1s">Mantén presionado y mira cómo se cura la laca bajo la lámpara.</p>
+      <div class="gar" id="gar">
+        <h3>Garantía de 5 días</h3>
+        <p>Si el esmalte se levanta o se desprende, lo revisamos contigo sin costo.</p>
+        <a class="btn gold mag" href="#reserva"><span>Quiero mi cita</span></a>
+      </div>
+    </div>
+    <div class="c-vis" data-r style="--d:.15s">
+      <div class="lamp" aria-hidden="true"><i></i></div>
+      <svg class="nail" viewBox="0 0 200 260" aria-hidden="true">
+        <defs>
+          <clipPath id="nclip"><path d="M0 260V96Q0 0 96 0H200V164Q200 260 104 260Z"/></clipPath>
+          <linearGradient id="nbase" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="ns0"/><stop offset=".6" class="ns1"/><stop offset="1" class="ns2"/></linearGradient>
+          <linearGradient id="nshine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FAF7F4" stop-opacity="0"/><stop offset=".5" stop-color="#FAF7F4" stop-opacity=".85"/><stop offset="1" stop-color="#FAF7F4" stop-opacity="0"/></linearGradient>
+          <radialGradient id="nwet" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FAF7F4" stop-opacity=".34"/><stop offset="1" stop-color="#FAF7F4" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g clip-path="url(#nclip)">
+          <rect width="200" height="260" fill="url(#nbase)"/>
+          <g class="wet"><ellipse cx="70" cy="80" rx="70" ry="44"/><ellipse cx="130" cy="180" rx="60" ry="36"/></g>
+          <g class="gloss" transform="rotate(18 100 130)"><rect x="-60" y="-60" width="34" height="400"/><rect x="-18" y="-60" width="9" height="400"/></g>
+        </g>
+        <path class="edge" d="M0 260V96Q0 0 96 0H200V164Q200 260 104 260Z"/>
+      </svg>
+      <button class="hold" id="hold" type="button" aria-describedby="hold-d"><span class="hp" aria-hidden="true"><i></i></span><span class="ht">Mantén para curar</span><span class="hn" aria-hidden="true"><span class="odo" id="cureN"></span>%</span></button>
+      <p class="sr" id="hold-d">Mantén presionado el botón, o la barra espaciadora, para curar la laca y ver la garantía.</p>
+      <p class="sr" aria-live="polite" id="cureLive"></p>
     </div>
   </div>
 </section>
@@ -794,7 +884,7 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8}
         <div class="cbx"><label><input type="checkbox" id="r-p" required><span>Autorizo el uso de mis datos según la política de privacidad</span></label><a href="privacidad.html" target="_blank" rel="noopener" aria-label="Leer la política de privacidad">Leer</a></div>
         <p class="cnote" aria-live="polite"><span>Marca las dos casillas para enviar.</span></p>
       </div>
-      <a class="btn gold" id="send" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg><span>Enviar por WhatsApp</span></a>
+      <a class="btn gold" id="send" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg><span>Enviar mi reserva</span></a>
     </form>
   </div>
 </section>
@@ -840,7 +930,7 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8}
     <div>
       
       <h2 id="h-hig" class="split">Tu instrumental, <span class="c2">sellado para ti.</span></h2>
-      <p class="lead" data-r style="--d:.1s">Cada pinza, lima metálica y empujador cumple este protocolo antes de cada cita.</p>
+      <p class="lead" data-r style="--d:.1s">Cada pinza, lima metálica y empujador pasa por este protocolo antes de tu cita, y la bolsa se abre frente a ti.</p>
       <figure data-r style="--d:.15s"><img id="hygImg" src="imagenes/diana.webp" alt="Diana en su mesa de trabajo, con guantes y sus pinceles" loading="lazy" width="1000" height="1471"></figure>
     </div>
     <div class="pouch" id="pouch">
@@ -891,7 +981,7 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8}
           <div class="cbx"><label><input type="checkbox" id="g-p" required><span>Autorizo el uso de mis datos según la política de privacidad</span></label><a href="privacidad.html" target="_blank" rel="noopener" aria-label="Leer la política de privacidad">Leer</a></div>
           <p class="cnote" aria-live="polite"><span>Marca las dos casillas para enviar.</span></p>
         </div></div>
-      <div data-r style="--d:.25s"><a class="btn ink mag" id="gsend" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg><span>Pedir el bono</span></a></div>
+      <div data-r style="--d:.25s"><a class="btn ink mag" id="gsend" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg><span>Regalar este detalle</span></a></div>
     </div>
   </div>
 </section>
@@ -932,7 +1022,7 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8}
 
 </main>
 
-<footer class="foot">
+<footer class="foot" id="pie">
   <p class="big" id="bigline">La belleza está en los detalles.</p>
   <div class="row">
     <img class="lg" src="imagenes/logo-horizontal.png" alt="Diana Niño Nail Suite" loading="lazy" width="881" height="225">
@@ -941,7 +1031,7 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8}
       <a href="https://www.tiktok.com/@diananino.nails" target="_blank" rel="noopener">TikTok</a>
       <a class="wa-gen" href="#" target="_blank" rel="noopener">WhatsApp</a>
     </div>
-    <p class="by">Página por GRAJA</p>
+    <p class="by">Página por PULSOLAB</p>
   </div>
   <nav class="legal" aria-label="Documentos legales"><a href="terminos.html">Términos y condiciones</a><a href="privacidad.html">Política de privacidad</a><a href="cookies.html">Política de cookies</a></nav>
 </footer>
@@ -963,7 +1053,9 @@ input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8}
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RMq=matchMedia('(prefers-reduced-motion: reduce)');let RM=RMq.matches;
+RMq.addEventListener('change',e=>{RM=e.matches;document.dispatchEvent(new Event('rmchange'))});
+document.addEventListener('visibilitychange',()=>document.body.classList.toggle('paused',document.hidden));
 const FINE=matchMedia('(pointer:fine)').matches;
 const WA='https://wa.me/573105454198?text=', wa=t=>WA+encodeURIComponent(t);
 const fmt=n=>'$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
@@ -1061,8 +1153,10 @@ let front=$('#tA'),back=$('#tB');const tcard=$('.tcard');tcard.style.setProperty
 TONES.forEach((t,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';
   b.style.setProperty('--c',t.sw);if(t.sw.includes('gradient'))b.style.background=t.sw;b.setAttribute('aria-label','Tono '+t.n);b.setAttribute('aria-pressed',i===0);
   b.addEventListener('click',()=>pickTone(i));li.appendChild(b);swUl.appendChild(li)});
+const setLc=t=>document.documentElement.style.setProperty('--lc','rgb('+t.c.map(v=>Math.round(v*255)).join(',')+')');
+setLc(TONES[0]);
 function pickTone(i){
-  if(i===tone)return;tone=i;const t=TONES[i];
+  if(i===tone)return;tone=i;const t=TONES[i];setLc(t);
   $$('#sw button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));tName.textContent=t.n;tcard.style.setProperty('--ar',t.ar.toFixed(4));
   const show=()=>{const nb=back,of=front;nb.style.zIndex=2;of.style.zIndex=1;nb.alt=t.alt;of.alt='';
     nb.classList.remove('back');nb.classList.add('show');
@@ -1299,20 +1393,20 @@ onScroll();
 
 /* ---------- CARTA + RESERVA ---------- */
 const S=[
- {id:'semi',g:'unas',n:'Semipermanente',m:'semipermanente',p:50000,d:'45 min a 1 h 30'},
- {id:'rubber',g:'unas',n:'Base Rubber',m:'base Rubber',p:85000},
- {id:'cub',g:'unas',n:'Cubrimiento',m:'cubrimiento',p:85000},
- {id:'acr',g:'unas',n:'Acrílicas híbridas',m:'acrílicas híbridas',p:130000,from:1,d:'2 h 30',dep:1},
- {id:'press',g:'unas',n:'Press on',m:'press on',p:95000,dep:1},
- {id:'trad',g:'unas',n:'Manicure tradicional',m:'manicure tradicional',p:30000},
- {id:'pedt',g:'pies',n:'Pedicure tradicional',m:'pedicure tradicional',p:30000},
- {id:'peds',g:'pies',n:'Pedicure en semipermanente',m:'pedicure en semipermanente',p:50000},
- {id:'c1',g:'combos',n:'Semipermanente con base Rubber',m:'semipermanente con base Rubber',p:85000},
- {id:'c2',g:'combos',n:'Press on con semipermanente',m:'press on con semipermanente',p:95000,dep:1},
- {id:'spa',g:'spa',n:'Spa de manos o pies',m:'spa de manos o pies',p:27000},
- {id:'camb',g:'spa',n:'Cambio de esmalte',m:'cambio de esmalte',p:25000},
- {id:'ra',g:'spa',n:'Retiro de acrílico o gel',m:'retiro de acrílico o gel',p:20000},
- {id:'rs',g:'spa',n:'Retiro de semipermanente',m:'retiro de semipermanente',p:15000}
+ {id:'semi',g:'unas',n:'Semipermanente',c:'El clásico, con brillo de recién hecho.',m:'semipermanente',p:50000,d:'45 min a 1 h 30'},
+ {id:'rubber',g:'unas',n:'Base Rubber',c:'Nivela tu uña natural antes del color.',m:'base Rubber',p:85000},
+ {id:'cub',g:'unas',n:'Cubrimiento',c:'Una capa que protege tu uña natural.',m:'cubrimiento',p:85000},
+ {id:'acr',g:'unas',n:'Acrílicas híbridas',c:'El largo y la forma que sueñas.',m:'acrílicas híbridas',p:130000,from:1,d:'2 h 30',dep:1},
+ {id:'press',g:'unas',n:'Press on',c:'Uñas a tu medida, listas para lucir.',m:'press on',p:95000,dep:1},
+ {id:'trad',g:'unas',n:'Manicure tradicional',c:'Limpieza, cutícula y tu esmalte de siempre.',m:'manicure tradicional',p:30000},
+ {id:'pedt',g:'pies',n:'Pedicure tradicional',c:'Pies cuidados, sin prisa.',m:'pedicure tradicional',p:30000},
+ {id:'peds',g:'pies',n:'Pedicure en semipermanente',c:'Color en tus pies que acompaña tus sandalias.',m:'pedicure en semipermanente',p:50000},
+ {id:'c1',g:'combos',n:'Semipermanente con base Rubber',c:'Nivelación y color en una sola cita.',m:'semipermanente con base Rubber',p:85000},
+ {id:'c2',g:'combos',n:'Press on con semipermanente',c:'La forma del press on, el brillo del semi.',m:'press on con semipermanente',p:95000,dep:1},
+ {id:'spa',g:'spa',n:'Spa de manos o pies',c:'Un rato solo para hidratar y consentir.',m:'spa de manos o pies',p:27000},
+ {id:'camb',g:'spa',n:'Cambio de esmalte',c:'Otro tono, sin empezar de cero.',m:'cambio de esmalte',p:25000},
+ {id:'ra',g:'spa',n:'Retiro de acrílico o gel',c:'Con cuidado de tu uña natural.',m:'retiro de acrílico o gel',p:20000},
+ {id:'rs',g:'spa',n:'Retiro de semipermanente',c:'Lista para un tono nuevo.',m:'retiro de semipermanente',p:15000}
 ];
 /* los próximos 6 días de atención con su fecha real, en hora de Colombia (sin domingos; hoy solo si aún hay tiempo) */
 const WD=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],WL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],
@@ -1335,7 +1429,7 @@ const XS='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 
 [['unas','Uñas'],['pies','Pies'],['combos','Combinaciones'],['spa','Spa y retiros']].forEach(([g,l])=>{
   const ul=$(`[data-group="${g}"]`);
   S.filter(s=>s.g===g).forEach(s=>{const li=document.createElement('li');
-    li.innerHTML=`<button type="button" class="item" data-s="${s.id}" aria-pressed="false"><span><span class="n">${s.n}</span>${s.d?`<small>Duración: ${s.d}</small>`:''}</span><span class="dots" aria-hidden="true"></span><span class="p">${pr(s)}</span><span class="add" aria-hidden="true"><svg class="pl" viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9"/></svg><svg class="ck" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></button>`;
+    li.innerHTML=`<button type="button" class="item" data-s="${s.id}" aria-pressed="false"><span><span class="n">${s.n}</span><small class="ch">${s.c}</small>${s.d?`<small>Duración: ${s.d}</small>`:''}</span><span class="dots" aria-hidden="true"></span><span class="p">${pr(s)}</span><span class="add" aria-hidden="true"><svg class="pl" viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9"/></svg><svg class="ck" viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span></button>`;
     ul.appendChild(li)});
 });
 const toggleSvc=id=>{const i=st.svc.indexOf(id);i<0?st.svc.push(id):st.svc.splice(i,1);render()};
@@ -1523,6 +1617,44 @@ $('#gname').addEventListener('input',e=>{gn=e.target.value.trim().replace(/\s+/g
 // medir los dígitos otra vez cuando Marcellus ya cargó
 if(document.fonts)document.fonts.ready.then(()=>{$$('.odo').forEach(e=>e._w=null);render();gRender()});
 
+/* ---------- v3 · CURADO: mantener presionado para curar la laca ----------
+   El progreso sube al presionar (1,6 s) y baja suave al soltar; al completarse
+   la laca queda espejo y se revela la garantía real de 5 días. */
+(function(){
+  const cure=$('#curado'),hold=$('#hold'),gar=$('#gar'),hT=$('#hold .ht'),live=$('#cureLive'),num=odometer($('#cureN'));
+  let p=0,on=false,done=false,run=false,t=0,last=-1,kb=false;
+  gar.inert=true;
+  const set=()=>{cure.style.setProperty('--p',p.toFixed(3));const v=Math.round(p*100);if(v!==last){last=v;num(String(v))}};
+  const finish=()=>{if(done)return;done=true;on=false;p=1;set();cure.classList.remove('on');cure.classList.add('done');gar.inert=false;hT.textContent='Curada';hold.setAttribute('aria-disabled','true');
+    live.textContent='Laca curada. Garantía de 5 días: si el esmalte se levanta o se desprende, lo revisamos contigo sin costo.'};
+  function loop(now){const dt=Math.min(.05,(now-t)/1000);t=now;
+    p=on?Math.min(1,p+dt/1.6):Math.max(0,p-dt*.45);set();
+    if(p>=1){run=false;finish();return}
+    if(on||p>0)requestAnimationFrame(loop);else run=false}
+  const start=()=>{if(done)return;if(RM){finish();return}on=true;cure.classList.add('on');hT.textContent='Curando…';if(!run){run=true;t=performance.now();requestAnimationFrame(loop)}};
+  const stop=()=>{if(!on)return;on=false;cure.classList.remove('on');if(!done)hT.textContent='Mantén para curar'};
+  hold.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();try{hold.setPointerCapture(e.pointerId)}catch(_){}start()});
+  ['pointerup','pointercancel','lostpointercapture','blur'].forEach(ev=>hold.addEventListener(ev,stop));
+  hold.addEventListener('contextmenu',e=>e.preventDefault());
+  hold.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();kb=true;if(!e.repeat)start()}});
+  hold.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')stop()});
+  /* lectores de pantalla: su "clic" no trae presión sostenida, así que cura de una vez */
+  hold.addEventListener('click',e=>{if(kb){kb=false;return}if(e.detail===0)finish()});
+  set();if(RM)finish();
+  document.addEventListener('rmchange',()=>{if(RM)finish()});
+})();
+
+/* ---------- v3 · VISOR DE ENFOQUE: qué mira la lente y a qué distancia ---------- */
+(function(){
+  const L=[['inicio','tu mano',40],['trabajos','el trazo',20],['curado','el brillo',8],['carta','la carta',30],['ritual','tus manos',50],['higiene','el instrumental',15],['bonos','el sobre',25],['ubicacion','la agenda',35],['pie','tu mano',40]];
+  const num=odometer($('#lensN')),obj=$('#lensO');let cur='inicio',tm=0;
+  num('40');
+  const go=id=>{if(id===cur)return;cur=id;const l=L.find(x=>x[0]===id);num(String(l[2]));
+    if(obj.textContent===l[1])return;clearTimeout(tm);obj.classList.add('sw');tm=setTimeout(()=>{obj.textContent=l[1];obj.classList.remove('sw')},RM?0:300)};
+  const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)go(e.target.id)}),{rootMargin:'-48% 0px -48% 0px'});
+  L.forEach(l=>o.observe(document.getElementById(l[0])));
+})();
+
 /* ---------- menú: sección activa ---------- */
 const navLinks=$$('.nav ul a');
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.classList.toggle('cur-sec',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
@@ -1539,7 +1671,7 @@ matchMedia('(min-width:900px)').addEventListener('change',e=>{if(e.matches)setMe
 /* ---------- botón flotante ---------- */
 const fab=$('#fab'),hideOn=new Set();
 const fo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?hideOn.add(e.target):hideOn.delete(e.target));fab.classList.toggle('hide',hideOn.size>0)});
-[$('#reserva'),$('.foot'),$('.hero'),$('#gsend')].forEach(el=>fo.observe(el));
+[$('#reserva'),$('.foot'),$('.hero'),$('#gsend'),$('#hold')].forEach(el=>fo.observe(el));
 /* barra "Mi reserva" en el celular: aparece en la carta cuando hay servicios y el formulario no se ve */
 let inCarta=false,slipVis=false;
 window.__rbar=()=>{const on=st.svc.length>0&&inCarta&&!slipVis;rbar.classList.toggle('on',on);rbar.setAttribute('aria-hidden',!on);rbar.tabIndex=on?0:-1;

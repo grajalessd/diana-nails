@@ -10,3 +10,5 @@ cliente
 .DS_Store
 .env
 _headers
+0*-*.md
+.wrangler
